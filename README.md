@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
-  <img alt="Ancla 3D · Editor de realidad aumentada en el navegador" src=".github/assets/banner-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.svg">
+  <img alt="Ancla 3D · Editor de realidad aumentada en el navegador" src="docs/banner-dark.svg" width="100%">
 </picture>
 
 <br>
@@ -27,13 +27,13 @@ El editor se entrega como **un único archivo HTML**: no necesita servidor, cuen
 ## Cómo funciona
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/steps-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/steps-light.svg">
-  <img alt="1. Sube la imagen · 2. Coloca y anima · 3. Exporta y comparte" src=".github/assets/steps-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/steps-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/steps-light.svg">
+  <img alt="1. Sube la imagen · 2. Coloca y anima · 3. Exporta y comparte" src="docs/steps-light.svg" width="100%">
 </picture>
 
 <p align="center">
-  <img src=".github/assets/screenshot-editor.png" alt="Editor de Ancla 3D con una escena de demostración" width="100%">
+  <img src="docs/screenshot-editor.png" alt="Editor de Ancla 3D con una escena de demostración" width="100%">
 </p>
 
 ## Características
@@ -113,9 +113,8 @@ ancla-3d/
 │   ├── data/demo-project.json    # escena de demostración
 │   ├── assets/                   # icono y fotos de la demostración
 │   └── vendor/                   # A-Frame 1.4.2 y MindAR 1.2.5 (MIT)
-├── .github/
-│   ├── workflows/pages.yml       # construye y publica en GitHub Pages
-│   └── assets/                   # imágenes de este README
+├── docs/                         # logo, banner, capturas y vista previa (imágenes del README)
+├── .github/workflows/pages.yml   # construye y publica en GitHub Pages
 ├── LICENSE
 └── README.md
 ```
@@ -135,17 +134,17 @@ ancla-3d/
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src=".github/assets/icon.svg" width="96" alt="Icono de Ancla 3D"><br><sub><code>icon.svg</code></sub></td>
+    <td align="center" width="33%"><img src="docs/icon.svg" width="96" alt="Icono de Ancla 3D"><br><sub><code>icon.svg</code></sub></td>
     <td align="center" width="33%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/mark-dark.svg">
-        <img src=".github/assets/mark-light.svg" width="96" alt="Isotipo de Ancla 3D">
+        <source media="(prefers-color-scheme: dark)" srcset="docs/mark-dark.svg">
+        <img src="docs/mark-light.svg" width="96" alt="Isotipo de Ancla 3D">
       </picture><br><sub><code>mark-*.svg</code></sub>
     </td>
     <td align="center" width="33%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-        <img src=".github/assets/logo-light.svg" width="220" alt="Logotipo de Ancla 3D">
+        <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+        <img src="docs/logo-light.svg" width="220" alt="Logotipo de Ancla 3D">
       </picture><br><sub><code>logo-*.svg</code></sub>
     </td>
   </tr>
