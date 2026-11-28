@@ -1,0 +1,41 @@
+Ancla 3D · Editor de realidad aumentada
+Copyright (c) 2026. Todos los derechos reservados.
+
+Proyecto desarrollado en el marco de una pasantía en la
+Universidad Autónoma de Occidente (UAO), Cali, Colombia.
+
+AVISO DE USO
+
+Este software, su código fuente, su documentación y su identidad visual
+(nombre, logotipo, isotipo e ilustraciones de la carpeta assets/) se publican
+únicamente con fines académicos: consulta, evaluación de la pasantía y
+demostración.
+
+Sin autorización previa y por escrito de los titulares no se permite:
+
+  1. Usar el software con fines comerciales.
+  2. Redistribuirlo, sublicenciarlo o publicarlo como un producto propio.
+  3. Modificar el logotipo o usarlo para identificar otros proyectos.
+
+Se permite ver el código, ejecutar el editor y crear experiencias de realidad
+aumentada para uso personal, educativo o institucional dentro de la UAO,
+siempre que se mantenga este aviso.
+
+La titularidad de los derechos patrimoniales se rige por el convenio de
+pasantía firmado entre el estudiante y la Universidad Autónoma de Occidente.
+En lo que este aviso no prevea, se aplica dicho convenio y la normativa de
+propiedad intelectual de la universidad.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA. LOS AUTORES Y LA UNIVERSIDAD NO SERÁN RESPONSABLES DE NINGÚN DAÑO
+DERIVADO DE SU USO.
+
+COMPONENTES DE TERCEROS
+
+Ancla 3D incluye o utiliza los siguientes componentes, que conservan sus
+propias licencias:
+
+  - A-Frame ............ Licencia MIT  (https://aframe.io)
+  - three.js ........... Licencia MIT  (https://threejs.org)
+  - MindAR ............. Licencia MIT  (https://github.com/hiukim/mind-ar-js)
+  - DM Sans ............ SIL Open Font License 1.1 (Google Fonts)
