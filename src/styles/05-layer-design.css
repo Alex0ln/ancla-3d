@@ -1,0 +1,46 @@
+/* Botones, tarjetas, campos y movimiento. */
+/* ===== capa de diseño: botones, tarjetas, campos y movimiento ===== */
+/* botones */
+html[data-th] #app .mini:active{transition-duration:70ms}
+html[data-th] #app .mini.sel,html[data-th] #app .node.sel{background:linear-gradient(180deg,#ff6a6e,#e5383b);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 14px rgba(229,56,59,.35)}
+html[data-th] #app .mini.sel:hover,html[data-th] #app .node.sel:hover{background:linear-gradient(180deg,#ff7b7e,#f04a4e);border-color:rgba(255,255,255,.3)}
+html[data-th] #app .mini:disabled{box-shadow:none;border-color:var(--bdr)}
+html[data-th] #app [data-eye],html[data-th] #app [data-lock],html[data-th] #app .node .x{border:0;box-shadow:none;background:transparent;transition:opacity .12s var(--ease),background-color .12s var(--ease)}
+html[data-th] #app [data-eye]:hover,html[data-th] #app [data-lock]:hover{opacity:1;background:rgba(128,128,128,.22)}html[data-th] #app .node .x:hover{opacity:1;background:rgba(248,113,113,.25)}
+html[data-th] #app #bx:hover{background:rgba(248,113,113,.25);color:#f87171}
+html[data-th] #app .go{border-radius:10px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#ff6a6e,#e5383b)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(229,56,59,.4);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+html[data-th] #app .go:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(229,56,59,.55)}
+#tp,#ts{width:36px;height:36px;min-height:36px!important;padding:0!important;border-radius:50%!important;justify-content:center}
+/* campos */
+html[data-th] #app select{appearance:none;-webkit-appearance:none;padding-right:30px;border:1px solid var(--bdr);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e98' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;box-shadow:inset 0 1px 0 var(--hl);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+html[data-th] #app select:hover{border-color:var(--accb)}
+html[data-th] #app input.nm,html[data-th] #app textarea,html[data-th] #ls,html[data-th] .dr input,html[data-th] #td{background:var(--p2);border:1px solid var(--bdr);border-radius:10px;color:var(--tx);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+html[data-th] #app input.nm:focus,html[data-th] #app textarea:focus,html[data-th] #ls:focus,html[data-th] .dr input:focus,html[data-th] #td:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accb)}
+html[data-th] #app input[type=range]{-webkit-appearance:none;appearance:none;height:18px;background:transparent;cursor:pointer}
+html[data-th] #app input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:var(--trk)}
+html[data-th] #app input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-5px;border-radius:50%;transition:transform .12s var(--ease)}
+html[data-th] #app input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+html[data-th] #app input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--trk)}
+html[data-th] #app input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%}
+html[data-th] #app input[type=color]{border:1px solid var(--bdr);border-radius:10px;padding:2px;background:var(--p2);cursor:pointer}
+html[data-th] #app input[type=color]::-webkit-color-swatch-wrapper{padding:0}html[data-th] #app input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+/* tarjetas y secciones */
+html[data-th] #app .hs{padding:12px;gap:8px}
+html[data-th] .eb{border-radius:20px;box-shadow:var(--sh-lg),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-th] .tc{transition:left .25s var(--ease),top .25s var(--ease)}
+html[data-th] .dr{border-radius:12px;padding:12px 8px;transition:background-color .12s var(--ease)}html[data-th] .dr:hover{background:var(--p2)}
+.cm{padding:6px;animation:pop .14s var(--ease);transform-origin:top left}
+.cm button{transition:background-color .1s var(--ease)}
+html[data-th] #app .pn h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+html[data-th] #app .cr{border-radius:10px}
+/* barras flotantes y botón + */
+html[data-th] #app .vtools:not([style]),html[data-th] #app #vws,html[data-th] #app .vtools[style]{border-radius:16px;box-shadow:var(--sh-lg)}
+#fab:hover{box-shadow:0 14px 34px rgba(229,56,59,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+.kd{transition:transform .12s var(--ease),background-color .12s var(--ease)}.kd:hover{transform:translate(-50%,-50%) rotate(45deg) scale(1.25)}
+/* entrada de ventanas */
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(4px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+#dash:not([hidden]),#con:not([hidden]){animation:fade .18s ease-out}#dash:not([hidden]) .dc,#con:not([hidden]) .dc{animation:pop .22s var(--ease)}
+.tc{animation:pop .22s var(--ease)}
+/* accesibilidad */
+@media(pointer:coarse){html[data-th] #app .mini,html[data-th] #app select{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html[data-th] *,html[data-th] *::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}

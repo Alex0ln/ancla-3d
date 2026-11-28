@@ -1,0 +1,26 @@
+/* Página de bienvenida: tema claro. */
+/* ===== tema claro ===== */
+html[data-th=light] #landing{--bg:#fbf8fc;--p:#ffffff;--p2:#f2eef8;--bd:rgba(24,24,40,.1);--bd2:rgba(24,24,40,.18);--tx:#1b1a24;--mu:#5c5a6e;--ac:#d93a40;--ach:#c42f35;--act:#c7313c;--kf:#a8650e;--fg:24,24,40;--bgc:251,248,252;--card:#ffffff;--hov:#fcf8ff;--cy:#0b94ab;--vi:#6a58e8;--am:#e08a0c;--mi:#15a34a;color-scheme:light}
+html[data-th=light] .ln-aura i{opacity:.2}
+html[data-th=light] .ln-aura .a4{opacity:.12}
+html[data-th=light] .ln-hl>span{background:linear-gradient(95deg,#e0353c 0%,#e8890a 55%,#d6409a 100%);-webkit-background-clip:text;background-clip:text}
+html[data-th=light] .ln-hero::after{background:radial-gradient(420px circle at var(--px,68%) var(--py,42%),rgba(224,72,78,.1),transparent 70%)}
+html[data-th=light] .ln-num{color:var(--tx)}
+html[data-th=light] .ln-final h2{background:linear-gradient(95deg,var(--tx) 30%,#d6353d 70%,#e8890a);-webkit-background-clip:text;background-clip:text}
+html[data-th=light] .ln-card:hover .ln-tm{color:var(--tx)}
+html[data-th=light] .ln-step::after{-webkit-text-stroke:1px rgba(var(--h),.45)}
+html[data-th=light] .ln-card,html[data-th=light] .ln-step,html[data-th=light] .ln-acc{box-shadow:0 1px 2px rgba(24,24,40,.04)}
+html[data-th=light] .ln-sec.ln-alt{background:#f3eff8}
+html[data-th=light] .ln-card{background:#fff}
+html[data-th=light] .ln-card:hover{background:#fff}
+html[data-th=light] .ln-art,html[data-th=light] .ln-cart{border-color:var(--bd)}
+html[data-th=light] .ln-sat,html[data-th=light] .ln-wave rect{filter:none}
+html[data-th=light] .ln-primary{box-shadow:0 10px 24px -10px rgba(217,58,64,.55)}
+html[data-th=light] .ln-nav.ln-scrolled{background:rgba(251,248,252,.9)}
+html[data-th=light] .ln-tag text{fill:var(--tx)}
+html[data-th=light] .ln-tfill{fill:#fff}
+html[data-th=light] .ln-ring{fill:#fff}
+.ln-name b{color:var(--tx)}
+.ln-name small{color:var(--mu)}
+.ln-links a.on{color:var(--tx)}
+@media(max-width:1020px){.ln-nav{gap:10px}.ln-links a{padding:7px 9px;font-size:.84rem}.ln-name small{display:none}}

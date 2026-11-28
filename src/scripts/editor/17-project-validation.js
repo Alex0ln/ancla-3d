@@ -1,0 +1,22 @@
+/* Validación de proyectos recibidos (archivo o nube): solo se aceptan datos con la forma esperada. */
+(()=>{
+/* Validación de proyectos recibidos (archivo o nube): solo pasan datos con la forma esperada */
+window.sanitizeProj=o=>{
+ const IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/,SND=/^data:audio\/(mpeg|wav|x-wav|ogg);base64,[A-Za-z0-9+\/=]+$/,B64=/^[A-Za-z0-9+\/=]+$/,HEX=/^#[0-9a-f]{6}$/i,WORD=/^[a-z0-9_-]{1,16}$/i,SAFE=/^[\w .,:()\-]{0,80}$/;
+ const num=(v,d=0)=>Number.isFinite(+v)?+v:d,str=(v,n=200)=>String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').slice(0,n),pick=(v,l,d)=>l.includes(v)?v:d;
+ const NUM=['id','x','y','z','rx','ry','rz','s','sx','sy','sz','sp','rg','mt','o'];
+ const model=m=>{const r={};for(const k of NUM)if(m[k]!=null)r[k]=num(m[k]);for(const k of['color','col','tc','tb'])if(HEX.test(m[k]))r[k]=m[k];
+  r.name=str(m.name,80);r.kind=WORD.test(m.kind)?m.kind:'box';r.anim=WORD.test(m.anim)?m.anim:'none';if(m.txt!=null)r.txt=str(m.txt,500);r.hid=!!m.hid;r.lock=!!m.lock;r.glb=m.glb?1:null;
+  if(Array.isArray(m.hs))r.hs=m.hs.slice(0,200).map(h=>({id:num(h.id),x:num(h.x),y:num(h.y),z:num(h.z),title:str(h.title,120),text:str(h.text,2000),act:pick(h.act,['info','anim','both'],'info')}));
+  if(m.tap&&typeof m.tap==='object')r.tap={act:pick(m.tap.act,['none','info','anim','both'],'none'),title:str(m.tap.title,120),text:str(m.tap.text,2000)};
+  if(m.kf&&typeof m.kf==='object'){const tr={};for(const p in(m.kf.tr||{})){if(WORD.test(p)&&Array.isArray(m.kf.tr[p]))tr[p]=m.kf.tr[p].slice(0,500).map(q=>[num(q[0]),num(q[1])])}r.kf={d:num(m.kf.d,3),loop:!!m.kf.loop,e:pick(m.kf.e,['ease','lin','step'],'ease'),sp:num(m.kf.sp,1),auto:m.kf.auto!==false,tr}}
+  for(const k in m){if(r[k]!==undefined||['hs','tap','kf','glb'].includes(k))continue;const v=m[k];if(typeof v==='boolean'||(typeof v==='number'&&Number.isFinite(v)))r[k]=v;else if(typeof v==='string'&&SAFE.test(v)&&WORD.test(k)&&!/^on/i.test(k))r[k]=v}
+  return r};
+ const s=JSON.parse(o.s),out={n:str(s.n,80),l:Array.isArray(s.l)?s.l.slice(0,2).map(x=>num(x,1)):undefined,g:null,t:[]};
+ if(s.g&&Array.isArray(s.g.n))out.g={u:num(s.g.u,1),n:s.g.n.slice(0,300).map(n=>({id:num(n.id),t:WORD.test(n.t)?n.t:'start',x:num(n.x),y:num(n.y),k:n.k==null?null:num(n.k),m:n.m==null?null:num(n.m),c:HEX.test(n.c)?n.c:undefined,s:n.s!=null?str(n.s,300):undefined,d:n.d!=null?num(n.d):undefined})),l:(Array.isArray(s.g.l)?s.g.l:[]).slice(0,600).map(l=>[num(l[0]),num(l[1])])};
+ out.t=(Array.isArray(s.t)?s.t:[]).slice(0,50).map(t=>({id:num(t.id),name:str(t.name,80),p:Array.isArray(t.p)?t.p.slice(0,12).map(v=>num(v)):(t.p&&typeof t.p==='object'?Object.fromEntries(Object.entries(t.p).map(([k,v])=>[k,num(v)])):t.p),s:str(t.s,120),m:(Array.isArray(t.m)?t.m:[]).slice(0,200).map(model)}));
+ const imgs={};for(const k in o.imgs){if(!/^\d{1,12}$/.test(k))continue;const i=o.imgs[k];if(!IMG.test(i.src))throw new Error('imagen no válida');
+  imgs[k]={src:i.src,thumb:IMG.test(i.thumb)?i.thumb:null,aspect:num(i.aspect,1),snd:i.snd&&SND.test(i.snd.src)?{name:str(i.snd.name,80),src:i.snd.src}:null}}
+ const glbs={};for(const k in(o.glbs||{})){if(/^\d{1,12}$/.test(k)&&typeof o.glbs[k]==='string'&&B64.test(o.glbs[k]))glbs[k]=o.glbs[k]}
+ o.s=JSON.stringify(out);o.imgs=imgs;o.glbs=glbs;return o};
+})();

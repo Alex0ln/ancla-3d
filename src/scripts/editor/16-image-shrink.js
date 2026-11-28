@@ -1,0 +1,2 @@
+/* Reduce imágenes grandes antes de guardarlas. */
+window.shrinkImg=img=>new Promise(res=>{const w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,1024/Math.max(w,h,1));if(k>=1)return res(img);const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const o=new Image();o.onload=()=>res(o);o.onerror=()=>res(img);o.src=c.toDataURL('image/jpeg',.92)});

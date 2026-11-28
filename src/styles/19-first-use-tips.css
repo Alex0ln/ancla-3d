@@ -1,0 +1,69 @@
+/* ===== Ancla 3D v10: consejos de primer uso ===== */
+#coach{position:fixed;z-index:150;width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:var(--p1);color:var(--tx);border:1px solid var(--bdr);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);font:400 .84rem/1.5 var(--font,system-ui)}
+#coach[hidden]{display:none}
+#coach.in{animation:co-in .26s var(--spring,ease)}
+@keyframes co-in{from{opacity:0;transform:translateY(6px) scale(.97)}}
+#coach[data-p=top].in{animation-name:co-in-up}@keyframes co-in-up{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.co-in{padding:14px 16px 12px}
+.co-arrow{position:absolute;width:12px;height:12px;background:var(--p1);border:1px solid var(--bdr);transform:rotate(45deg)}
+#coach[data-p=bottom] .co-arrow{top:-7px;border-right:0;border-bottom:0}
+#coach[data-p=top] .co-arrow{bottom:-7px;border-left:0;border-top:0}
+#coach[data-p=right] .co-arrow{left:-7px;border-top:0;border-right:0}
+#coach[data-p=left] .co-arrow{right:-7px;border-bottom:0;border-left:0}
+#coach[data-p=center] .co-arrow{display:none}
+.co-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.co-h b{flex:1;font-size:.9rem;font-weight:700;letter-spacing:-.005em}
+.co-ic{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;color:var(--acc-t);background:var(--acc-s)}
+.co-n{font-size:.72rem;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+#coach p{margin:0 0 12px;color:var(--mu)}
+#coach p b{color:var(--tx);font-weight:600}
+#coach em{font-style:normal;font-weight:600}
+#coach .cx{color:var(--ax-x)}#coach .cy{color:var(--ax-y)}#coach .cz{color:var(--ax-z)}
+#coach kbd{font-size:.7rem}
+.co-f{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.co-f>span{display:flex;gap:6px}
+#coach button{font:inherit;cursor:pointer;min-height:0!important}
+.co-off{border:0;background:none;padding:4px 0;color:var(--mu);font-size:.74rem!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bdr)}
+.co-off:hover{color:var(--tx)}
+.co-b{height:30px;padding:0 13px;border-radius:8px;border:1px solid var(--bd);background:var(--p2);color:var(--tx);font-size:.8rem!important;font-weight:600}
+.co-b:hover{border-color:var(--bdr)}
+.co-ok{background:var(--acc);border-color:transparent;color:#fff}
+.co-ok:hover{background:var(--acc-h)}
+#coach button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--acc-b)}
+
+/* foco: aro que respira alrededor del elemento explicado */
+.co-ring{position:fixed;z-index:149;border-radius:12px;pointer-events:none;box-shadow:0 0 0 2px var(--acc-t);animation:co-ring 1.6s ease-in-out infinite}
+@keyframes co-ring{0%,100%{box-shadow:0 0 0 2px var(--acc-t),0 0 0 0 color-mix(in srgb,var(--acc) 35%,transparent)}50%{box-shadow:0 0 0 2px var(--acc-t),0 0 0 8px transparent}}
+/* recorrido: oscurece todo menos la zona explicada (no bloquea clics) */
+#coach-hole{position:fixed;z-index:149;border-radius:12px;pointer-events:none;box-shadow:0 0 0 2px var(--acc-t),0 0 0 9999px rgba(0,0,0,.5);transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}
+#coach-hole[hidden]{display:none}
+
+/* ilustraciones */
+.co-ill{display:block;width:100%;height:auto;margin:4px 0 10px;border-radius:10px;background:var(--p2);border:1px solid var(--bd)}
+.co-ill .b{fill:var(--p1);stroke:var(--bdr)}
+.co-ill .h{opacity:.95}.co-ill .f{fill:var(--p2)}.co-ill .ev{fill:var(--c-ev,#ff5a5f)}.co-ill .ac{fill:var(--c-ac,#7c9cff)}
+.co-ill .po{fill:var(--c-ev,#ff5a5f)}.co-ill .pi{fill:var(--p1);stroke:var(--mu);stroke-width:2}
+.co-ill .w{fill:none;stroke:var(--c-ev,#ff5a5f);stroke-width:2.5;stroke-dasharray:70;stroke-dashoffset:70;animation:co-wire 2.4s ease-in-out infinite}
+@keyframes co-wire{0%,15%{stroke-dashoffset:70}60%,100%{stroke-dashoffset:0}}
+.co-ill .cur,.co-ill .cur2{fill:var(--tx);stroke:var(--p1);stroke-width:1}
+.co-ill .cur{animation:co-cur 2.4s ease-in-out infinite}
+@keyframes co-cur{0%,15%{transform:translate(84px,28px)}60%,100%{transform:translate(152px,28px)}}
+.co-ill .pi{animation:co-pi 2.4s ease-in-out infinite}
+@keyframes co-pi{0%,55%{fill:var(--p1)}62%,100%{fill:var(--mu)}}
+.co-ill .gr{stroke:var(--bd);stroke-width:1.5}
+.co-ill .cube{fill:color-mix(in srgb,var(--acc) 30%,transparent);stroke:var(--acc-t);stroke-width:1.5;stroke-linejoin:round}
+.co-ill .cube-e{fill:none;stroke:var(--acc-t);stroke-width:1.5;stroke-linejoin:round;opacity:.7}
+.co-ill .ay{stroke:var(--ax-y);stroke-width:3;stroke-linecap:round}.co-ill .az{stroke:var(--ax-z);stroke-width:3;stroke-linecap:round}
+.co-ill .ax{stroke:var(--ax-x);stroke-width:3;stroke-linecap:round}.co-ill .axh{fill:var(--ax-x)}
+.co-ill .obj,.co-ill .ax,.co-ill .axh,.co-ill .ay,.co-ill .az{animation:co-slide 2.4s ease-in-out infinite}
+@keyframes co-slide{0%,20%{transform:none}65%,85%{transform:translate(34px,19px)}100%{transform:none}}
+.co-ill .cur2{animation:co-cur2 2.4s ease-in-out infinite}
+@keyframes co-cur2{0%,20%{transform:translate(150px,60px)}65%,85%{transform:translate(184px,79px)}100%{transform:translate(150px,60px)}}
+.co-ill .tl{stroke:var(--bdr);stroke-width:2}
+.co-ill .kf{fill:var(--acc-t)}
+.co-ill .ph{stroke:var(--acc);stroke-width:2;animation:co-ph 2.6s ease-in-out infinite}
+.co-ill .mv rect{fill:color-mix(in srgb,var(--acc) 35%,transparent);stroke:var(--acc-t);stroke-width:1.5}
+.co-ill .mv{animation:co-ph 2.6s ease-in-out infinite}
+@keyframes co-ph{0%,15%{transform:none}70%,100%{transform:translateX(150px)}}
+@media(prefers-reduced-motion:reduce){#coach.in,.co-ring,.co-ill *{animation:none!important}.co-ill .w{stroke-dashoffset:0}}
+@media(max-width:600px){#coach{width:calc(100vw - 16px)}}

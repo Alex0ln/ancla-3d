@@ -1,0 +1,20 @@
+/* Logotipo en la barra superior y en la página de inicio. */
+html[data-th] #app .tb .logo{background:transparent;border:0;padding:0 2px;border-radius:10px}
+html[data-th] #app .tb .logo img{height:34px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(229,56,59,.35));transition:transform .35s var(--ease)}
+html[data-th] #app .tb .logo:hover img{transform:rotate(-7deg) scale(1.08)}
+.ln-logo{background:transparent!important;border:0!important;padding:0!important}
+.ln-logo img{height:38px!important;filter:drop-shadow(0 3px 10px rgba(229,56,59,.4));transition:transform .35s var(--ease)}
+.ln-brand:hover .ln-logo img{transform:rotate(-7deg) scale(1.08)}
+.vtools [data-md]{position:relative;overflow:visible}
+.vtools [data-md]::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--acc-t);opacity:0;pointer-events:none}
+.vtools [data-md].pop::after{animation:toolring .62s var(--ease)}
+@keyframes toolring{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+.vtools [data-md].pop{animation:toolpress .3s var(--ease)}
+@keyframes toolpress{40%{transform:scale(.88)}}
+
+
+/* respuesta de las herramientas: .pop al elegirlas, .working mientras se transforma */
+.working{color:var(--acc-t)}
+
+.vtools [data-md].working{box-shadow:0 0 0 3px rgba(var(--acc-rgb,239,138,141),.22)}
+@media(prefers-reduced-motion:reduce){.vtools [data-md]{animation:none!important}.vtools [data-md]::after{display:none}}

@@ -1,0 +1,31 @@
+/* Adaptación del editor a pantallas pequeñas. */
+/* ===== editor responsive ===== */
+#vp{touch-action:none}
+.dc{max-height:calc(100dvh - 20px)}
+@media(max-width:999px){
+html[data-th] body{height:auto!important;min-height:100dvh;overflow:auto!important}
+html[data-th] #app{display:flex!important;flex-direction:column;height:auto;min-height:100dvh}
+html[data-th] #app .work{display:contents}
+html[data-th] #app .tb{order:0;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:30}
+html[data-th] #app .tb>*{flex:none}html[data-th] #app .tb #st{flex:0 1 0}
+html[data-th] #app #vp{order:1;height:58dvh;min-height:320px;margin:6px 10px}
+html[data-th] #app #tl{order:2;height:auto;min-height:230px;margin:6px 10px}
+html[data-th] #app #L{order:3;margin:6px 10px;max-height:none}
+html[data-th] #app #R{order:4;margin:6px 10px;max-height:none}
+html[data-th] #app #sbar{order:5;display:none}
+html[data-th] #app .sph,html[data-th] #app .sp{display:none}
+html[data-th] #app #trk{min-height:140px}
+.tabs{top:56px}
+}
+@media(min-width:700px) and (max-width:999px){
+html[data-th] #app{display:grid!important;grid-template-columns:1fr 1fr}
+html[data-th] #app .tb,html[data-th] #app #vp,html[data-th] #app #tl{grid-column:1/-1}
+}
+@container vp (max-width:620px){
+#axg{display:none}
+html[data-th] #app #vws{left:12px;right:12px;transform:none;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html[data-th] #app #vws .mini{flex:none}
+#stats{top:62px}
+}
+@media(max-width:560px){.ar{grid-template-columns:44px 1fr auto}.ar>:nth-child(4){display:none}.sc{grid-template-columns:auto 1fr}.sc .bt{grid-column:1/-1;grid-template-columns:1fr 1fr}.dr{grid-template-columns:1fr}.dr>div:last-child{flex-wrap:wrap}}
+

@@ -1,0 +1,59 @@
+/* ===== Ancla 3D v8: sobriedad profesional ===== */
+/* principio: el acento solo marca la acción principal y la selección; el resto son superficies neutras */
+
+/* ---------- línea de tiempo: botones fantasma agrupados ---------- */
+html[data-th] #app .tlh{gap:2px;align-items:center;padding-top:8px;padding-bottom:8px}
+html[data-th] #app .tlh :is(.mini,select){height:30px!important;min-height:30px!important;border:1px solid transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mu)!important;border-radius:7px!important;font-weight:500!important;font-size:.78rem!important;padding:0 10px!important}
+html[data-th] #app .tlh select{padding-right:26px!important;background-position:right 8px center!important;cursor:pointer}
+html[data-th] #app .tlh :is(.mini,select):hover{background-color:var(--p2)!important;color:var(--tx)!important}
+html[data-th] #app .tlh .tl-ic{width:30px;padding:0!important;justify-content:center}
+html[data-th] #app .tlh #tlp.sel,html[data-th] #app .tlh #tar.sel{background-color:var(--p2)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+html[data-th] #app .tlh #tk{color:var(--acc-t)!important;background-color:var(--acc-s)!important;border-color:transparent!important;font-weight:600!important}
+html[data-th] #app .tlh #tk:hover{background-color:color-mix(in srgb,var(--acc) 26%,transparent)!important}
+html[data-th] #app .tlh #tp{width:30px;height:30px!important;padding:0!important;border-radius:50%!important;background-color:var(--acc)!important;color:#fff!important;justify-content:center;box-shadow:none!important}
+html[data-th] #app .tlh #tp:hover{background-color:var(--acc-h)!important}
+html[data-th] #app .tlh #tt{color:var(--tx);font-weight:600;font-size:.8rem;margin:0 6px}
+html[data-th] #app .tlh .tl-dur{color:var(--mu);font-size:.78rem;margin-left:4px}
+html[data-th] #app .tlh #td{height:26px!important;min-height:26px!important;width:46px!important;background:var(--p2)!important;border:1px solid var(--bd)!important;border-radius:6px!important;font-size:.78rem}
+html[data-th] #app .tlh #tpre{margin-left:auto;min-width:0!important;flex:0 0 auto!important;width:128px!important}
+.tl-sep{display:block;width:1px;height:18px;background:var(--bd);margin:0 6px;flex:none}
+html[data-th] #app .tlh #tcl:hover{color:var(--bad)!important}
+
+/* ---------- barra de vistas: control segmentado neutro ---------- */
+html[data-th] #app #vws{gap:2px;padding:3px}
+html[data-th] #app #vws .mini{border:0!important;box-shadow:none!important;color:var(--mu)!important;background:transparent!important;height:30px;min-height:30px!important;border-radius:8px!important;font-weight:500}
+html[data-th] #app #vws .mini:hover{color:var(--tx)!important;background:var(--p2)!important}
+html[data-th] #app #vws .mini.sel{color:var(--tx)!important;background:var(--p3,var(--p2))!important;box-shadow:inset 0 0 0 1px var(--bdr),0 1px 2px rgba(0,0,0,.2)!important}
+html[data-th] #app #vws #vsn.sel{color:var(--acc-t)!important;background:var(--acc-s)!important;box-shadow:none!important}
+.vw-sep{display:block;width:1px;height:18px;background:var(--bd);margin:0 4px;flex:none}
+
+/* ---------- inspector: valores en casillas, como un campo editable ---------- */
+html[data-th] #app #R .fld output{display:inline-flex!important;align-items:center;justify-content:flex-end;min-width:56px;height:26px;box-sizing:border-box;padding:0 8px!important;background:var(--p2)!important;border:1px solid var(--bd)!important;border-radius:6px!important;font:500 .75rem var(--font)!important;font-variant-numeric:tabular-nums;color:var(--tx)!important}
+html[data-th] #app #R .fld output:hover{border-color:var(--bdr)!important}
+html[data-th] #app #R .fld{column-gap:12px}
+html[data-th] #app #R h3,html[data-th] #app #R .hs>b:first-child{letter-spacing:0}
+
+/* ---------- panel izquierdo: mosaicos de primitivas ---------- */
+html[data-th] #app #L .mb.prim{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+html[data-th] #app #L .mb.prim button{flex-direction:column;gap:5px;height:62px;min-height:62px!important;padding:8px 2px!important;border-radius:10px!important;background:var(--p2)!important;border:1px solid var(--bd)!important;color:var(--mu)!important;font-size:.7rem!important;font-weight:500;justify-content:center;transition:border-color .15s,color .15s,transform .12s!important}
+html[data-th] #app #L .mb.prim button svg.ic{width:22px;height:22px;stroke-width:1.5}
+html[data-th] #app #L .mb.prim button:hover{color:var(--tx)!important;border-color:var(--bdr)!important}
+html[data-th] #app #L .mb.prim button:hover svg{color:var(--acc-t)}
+html[data-th] #app #L .mb.prim button:active{transform:scale(.96)}
+html[data-th] #app #L .mb.prim span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html[data-th] #app #L label.add{font-weight:500;color:var(--mu)}
+html[data-th] #app #L label.add:hover{color:var(--tx);border-color:var(--acc-b)}
+
+/* ---------- visor ---------- */
+#stats{font-size:.7rem!important;line-height:1.6!important;color:var(--mu)!important;opacity:.75;font-variant-numeric:tabular-nums}
+@media(min-width:1000px){html[data-th] #fab{display:none!important}}
+
+/* ---------- barra superior: menos ruido ---------- */
+html[data-th] #app .tb .grp .mini:not(.go):not(.sel){box-shadow:none}
+html[data-th] #app .tb #shb{box-shadow:none!important}
+
+/* ---------- página de inicio: menos decoración, más claridad ---------- */
+.ln-deco{display:none!important}
+.ln-aura{opacity:.65}
+.ln-tag text{font-family:'DM Sans',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:11.5px!important;font-weight:600!important}
+.ln-hud .hro{font-family:'DM Sans',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:.01em!important;font-size:.74rem!important}

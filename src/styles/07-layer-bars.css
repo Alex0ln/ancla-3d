@@ -1,0 +1,16 @@
+/* Posición de las barras del visor sin superposiciones. */
+/* ===== posición de barras: sin superposiciones ===== */
+#vp{container-type:inline-size;container-name:vp}
+.tb{container-type:inline-size;container-name:tb;flex-wrap:nowrap!important;min-width:0}
+/* viewport: arriba (estadísticas · vistas · ejes) y abajo (grupo · herramientas · botón +) */
+html[data-th] #app #vws{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 250px)}
+#empty{padding:84px 16px;box-sizing:border-box}
+@container vp (max-width:960px){#stats{top:70px}}
+@container vp (max-width:700px){#stats{top:104px}}
+@container vp (max-width:860px){html[data-th] #app .vtools[style]{right:20px!important;bottom:78px!important}}
+/* barra superior: se compacta por pasos en lugar de saltar de línea */
+#st{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container tb (max-width:1500px){.tb .grp .mini span{display:none}.tb .grp .mini{padding:6px 9px}#pres small{display:none}}
+@container tb (max-width:1260px){#vh{display:none}}
+@container tb (max-width:1100px){#ws,#sv{display:none}}
+@container tb (max-width:920px){#st,#pres{display:none}}

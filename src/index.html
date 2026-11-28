@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!--
+  Ancla 3D · plantilla del editor
+  No abras este archivo directamente: ejecuta `node build.mjs` y abre dist/index.html.
+  Las marcas de inclusión (estilos, scripts, datos e imágenes) se sustituyen al construir.
+-->
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="{{asset:assets/brand/icon.svg}}"><link rel="alternate icon" type="image/png" href="{{asset:assets/brand/icon-64.png}}"><link rel="apple-touch-icon" href="{{asset:assets/brand/icon-180.png}}"><title>Ancla 3D · Editor AR · UAO</title><meta name="theme-color" content="#0f0f11"><meta name="description" content="Editor de realidad aumentada en el navegador: ancla modelos 3D, sonido y animaciones a una imagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/*@include
+  styles/01-core.css
+  styles/02-polish.css
+  styles/03-theme-light.css
+  styles/04-layer-spline.css
+  styles/05-layer-design.css
+  styles/06-layer-glass.css
+  styles/07-layer-bars.css
+  styles/08-responsive.css
+  styles/09-layer-pro.css
+  styles/10-landing.css
+  styles/11-landing-creative.css
+  styles/12-landing-color.css
+  styles/13-landing-theme-light.css
+  styles/14-brand.css
+  styles/15-polish.css
+  styles/16-icons-3d.css
+  styles/17-sober-ui.css
+  styles/18-events-editor.css
+  styles/19-first-use-tips.css
+*/</style></head><body>
+<script>document.body.classList.add('landing-on');window.__noAutoTour=1;</script>
+<div id="landing" tabindex="-1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ln-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="ln-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="ln-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="ln-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="ln-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+<symbol id="ln-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="ln-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+<symbol id="ln-sound" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="ln-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="ln-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+<symbol id="ln-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="ln-disk" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol>
+<symbol id="ln-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="ln-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="ln-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+<symbol id="ln-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="ln-back" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="ln-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+</defs></svg>
+
+<header class="ln-nav" id="ln-nav">
+ <a class="ln-brand" href="#ln-inicio" data-go="#ln-inicio" aria-label="Ancla 3D, inicio"><span class="ln-logo"><img alt="" id="ln-logo-img"></span><span class="ln-name"><b>Ancla 3D</b><small>Editor AR</small></span></a>
+ <nav class="ln-links" id="ln-links" aria-label="Secciones">
+  <a href="#ln-inicio" data-go="#ln-inicio">Inicio</a>
+  <a href="#ln-como" data-go="#ln-como">Cómo funciona</a>
+  <a href="#ln-car" data-go="#ln-car">Características</a>
+  <a href="#ln-tutorial" data-go="#ln-tutorial">Tutorial</a>
+ </nav>
+ <button class="ln-theme" id="ln-theme" type="button" aria-label="Cambiar a modo claro"><svg class="ln-i sun"><use href="#ln-sun"/></svg><svg class="ln-i moon"><use href="#ln-moon"/></svg></button>
+ <button class="ln-btn ln-primary ln-sm" data-act="start"><span>Comenzar a crear</span><svg class="ln-i"><use href="#ln-arrow"/></svg></button>
+ <button class="ln-burger" id="ln-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-links"><svg class="ln-i"><use href="#ln-menu"/></svg></button>
+</header>
+
+<div class="ln-main" role="main">
+<section class="ln-hero" id="ln-inicio">
+ <div class="ln-aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+ <div class="ln-gridbg" aria-hidden="true"></div>
+ <div class="ln-deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+ <div class="ln-wrap ln-herogrid">
+  <div class="ln-herotext">
+   <p class="ln-kicker ln-fade" style="--d:0"><span class="ln-dot"></span>Realidad aumentada en tu navegador</p>
+   <h1 aria-label="Dale vida a una imagen"><span class="ln-w"><span style="--i:0">Dale</span></span> <span class="ln-w"><span style="--i:1">vida</span></span> <span class="ln-w"><span style="--i:2">a</span></span> <span class="ln-w"><span style="--i:3">una</span></span> <span class="ln-frame"><span class="ln-w ln-hl"><span style="--i:4">imagen.</span></span></span></h1>
+   <p class="ln-lead ln-fade" style="--d:5">Elige una imagen, ánclale modelos 3D, sonido y animaciones, y míralos aparecer con la cámara de tu celular. Todo se crea en un editor que se abre al instante.</p>
+   <div class="ln-cta ln-fade" style="--d:6">
+    <button class="ln-btn ln-primary" data-act="start"><span>Comenzar a crear</span><svg class="ln-i"><use href="#ln-arrow"/></svg></button>
+    <button class="ln-btn ln-ghost" data-go="#ln-como"><span>Conocer la plataforma</span></button>
+   </div>
+   <button class="ln-resume" id="ln-resume" hidden><svg class="ln-i"><use href="#ln-back"/></svg><span></span></button>
+   <ul class="ln-meta ln-fade" style="--d:7">
+    <li><svg class="ln-i"><use href="#ln-open"/></svg>Sin registro</li>
+    <li><svg class="ln-i"><use href="#ln-globe"/></svg>Funciona en el navegador</li>
+    <li><svg class="ln-i"><use href="#ln-disk"/></svg>Se guarda en tu dispositivo</li>
+   </ul>
+  </div>
+  <div class="ln-herovis" id="ln-vis" aria-hidden="true">
+   <div class="ln-hud">
+    <i class="hb c-tl"></i><i class="hb c-tr"></i><i class="hb c-bl"></i><i class="hb c-br"></i>
+    <span class="hro hr1"><em class="hs1">Buscando imagen…</em><em class="hs2"><u></u>Imagen detectada</em></span>
+    <span class="hro hr3">Visor AR</span>
+    <span class="hro hr2">X <b id="ln-rx">0.00</b> Y <b id="ln-ry">0.05</b> Z <b id="ln-rz">0.00</b></span>
+   </div>
+   <svg viewBox="0 0 520 470" class="ln-scene" role="img">
+    <defs><clipPath id="ln-tclip"><polygon points="260,262 450,357 260,452 70,357"/></clipPath></defs>
+    <g class="par" style="--k:5">
+     <g class="ln-target">
+      <polygon points="260,262 450,357 260,452 70,357" class="ln-tfill"/>
+      <g clip-path="url(#ln-tclip)">
+       <g class="ln-tgrid"><path d="M165,309.5 355,404.5M260,262 450,357M70,357 260,452M355,309.5 165,404.5M450,357 260,262M260,452 450,357"/></g>
+       <polygon points="215,340 255,320 270,345 235,362" class="ln-s1"/>
+       <polygon points="300,368 345,346 360,374 318,392" class="ln-s2"/>
+       <polygon points="150,372 182,356 196,380 164,396" class="ln-s3"/>
+       <circle cx="262" cy="357" r="22" class="ln-ring"/>
+       <rect class="ln-scan" x="60" y="250" width="400" height="14"/>
+      </g>
+      <polygon points="260,262 450,357 260,452 70,357" class="ln-tline"/>
+      <path class="ln-brk" d="M80,340 70,357 86,365M240,266 260,262 280,271M434,349 450,357 434,365M240,448 260,452 280,443"/>
+     </g>
+    </g>
+    <g class="par" style="--k:12">
+     <g class="ln-rise" style="--rd:0s"><line x1="260" y1="262" x2="260" y2="357" class="ln-anchor"/><circle cx="260" cy="357" r="5" class="ln-anchordot"/></g>
+     <g class="ln-rise" style="--rd:.08s"><g transform="translate(260 196)"><g transform="scale(1 .3)"><circle r="150" class="ln-orbit"/></g><g class="ln-sx"><g class="ln-sy"><circle r="9" class="ln-sat"/><circle r="3" cx="-3" cy="-3" class="ln-satl"/></g></g></g></g>
+     <g class="ln-rise" style="--rd:.16s"><g class="ln-float">
+      <polygon points="260,134 314,165 260,196 206,165" class="ln-ct"/>
+      <polygon points="206,165 260,196 260,258 206,227" class="ln-cl"/>
+      <polygon points="260,196 314,165 314,227 260,258" class="ln-cr"/>
+      <g class="ln-hot"><circle cx="290" cy="210" r="4"/><circle cx="290" cy="210" r="4" class="ln-pulse"/><circle cx="290" cy="210" r="4" class="ln-pulse p2"/></g>
+     </g></g>
+    </g>
+    <g class="par" style="--k:22">
+     <g class="ln-rise" style="--rd:.26s"><g class="ln-float f2"><circle cx="108" cy="168" r="22" class="ln-b1"/><ellipse cx="108" cy="168" rx="22" ry="7" class="ln-b1l"/></g></g>
+     <g class="ln-rise" style="--rd:.34s"><g class="ln-float f3"><polygon points="424,150 446,196 402,196" class="ln-b2"/><polygon points="424,150 446,196 424,204" class="ln-b2d"/></g></g>
+     <g class="ln-rise" style="--rd:.42s"><g class="ln-wave" transform="translate(54 262)"><rect x="0" y="-10" width="5" height="20" rx="2.5"/><rect x="11" y="-18" width="5" height="36" rx="2.5"/><rect x="22" y="-6" width="5" height="12" rx="2.5"/><rect x="33" y="-14" width="5" height="28" rx="2.5"/></g></g>
+    </g>
+    <g class="ln-rise" style="--rd:.5s"><g class="ln-tag" transform="translate(318 96)"><rect width="104" height="26" rx="13"/><circle cx="14" cy="13" r="3.5"/><text x="26" y="16.5">Modelo 3D</text></g></g>
+    <g class="ln-rise" style="--rd:.58s"><g class="ln-tag" transform="translate(300 236)"><rect width="156" height="26" rx="13"/><circle cx="14" cy="13" r="3.5" style="fill:var(--vi)"/><text x="26" y="16.5">Punto interactivo</text></g></g>
+    <g class="ln-rise" style="--rd:.66s"><g class="ln-tag" transform="translate(26 296)"><rect width="82" height="26" rx="13"/><circle cx="14" cy="13" r="3.5" style="fill:var(--cy)"/><text x="26" y="16.5">Sonido</text></g></g>
+    <g class="ln-tag" transform="translate(26 404)"><rect width="124" height="26" rx="13"/><circle cx="14" cy="13" r="3.5" style="fill:var(--am)"/><text x="26" y="16.5">Image target</text></g>
+   </svg>
+  </div>
+ </div>
+ <a class="ln-scroll" href="#ln-como" data-go="#ln-como" aria-label="Ir a Cómo funciona"><span></span></a>
+</section>
+
+<div class="ln-marq" aria-hidden="true"><div class="ln-track"><span class="">Modelos 3D</span><i></i><span class="f">Animaciones</span><i></i><span class="">Sonido al detectar</span><i></i><span class="">Puntos interactivos</span><i></i><span class="f">Editor de eventos</span><i></i><span class="">Sin registro</span><i></i><span class="">Image targets</span><i></i><span class="">Modelos 3D</span><i></i><span class="f">Animaciones</span><i></i><span class="">Sonido al detectar</span><i></i><span class="">Puntos interactivos</span><i></i><span class="f">Editor de eventos</span><i></i><span class="">Sin registro</span><i></i><span class="">Image targets</span><i></i></div></div>
+
+<section class="ln-sec" id="ln-como">
+ <div class="ln-wrap">
+  <div class="ln-head ln-rv"><p class="ln-eyebrow"><b>01</b>Cómo funciona</p><h2>De una imagen a una experiencia, en tres pasos</h2></div>
+  <ol class="ln-steps">
+   <li class="ln-step ln-rv" style="--d:0" data-n="01"><i class="ln-conn"></i>
+    <div class="ln-art">
+     <svg viewBox="0 0 200 130" aria-hidden="true">
+      <rect x="52" y="22" width="96" height="76" rx="8" class="ln-dash"/>
+      <path d="M70 84l22-26 16 18 12-12 20 20z" class="ln-sol"/><circle cx="82" cy="44" r="7" class="ln-sol"/>
+      <g class="ln-bob"><path d="M100 128V112M100 112l-8 8M100 112l8 8" class="ln-stk"/></g>
+     </svg>
+    </div>
+    <span class="ln-num">01</span><h3>Importa tu image target</h3>
+    <p>Carga una imagen que funcionará como marcador para activar tu experiencia multimedia.</p>
+   </li>
+   <li class="ln-step ln-rv" style="--d:1" data-n="02"><i class="ln-conn"></i>
+    <div class="ln-art">
+     <svg viewBox="0 0 200 130" aria-hidden="true">
+      <rect x="28" y="96" width="144" height="8" rx="4" class="ln-base"/>
+      <g class="ln-pop a"><polygon points="52,80 76,68 100,80 76,92" class="ln-ct"/><polygon points="52,80 76,92 76,112 52,100" class="ln-cl"/><polygon points="76,92 100,80 100,100 76,112" class="ln-cr"/></g>
+      <g class="ln-pop b"><circle cx="124" cy="82" r="17" class="ln-b1"/></g>
+      <g class="ln-pop c"><polygon points="156,62 172,96 140,96" class="ln-b2"/></g>
+      <g class="ln-slide"><rect x="36" y="22" width="128" height="4" rx="2" class="ln-base"/><circle cx="70" cy="24" r="6" class="ln-knob k1"/><rect x="36" y="42" width="128" height="4" rx="2" class="ln-base"/><circle cx="130" cy="44" r="6" class="ln-knob k2"/></g>
+     </svg>
+    </div>
+    <span class="ln-num">02</span><h3>Construye tu experiencia</h3>
+    <p>Incorpora modelos 3D, sonido, animaciones y elementos interactivos sobre tu imagen.</p>
+   </li>
+   <li class="ln-step ln-rv" style="--d:2" data-n="03">
+    <div class="ln-art">
+     <svg viewBox="0 0 200 130" aria-hidden="true">
+      <rect x="70" y="10" width="60" height="112" rx="10" class="ln-phone"/>
+      <rect x="76" y="20" width="48" height="88" rx="4" class="ln-screen"/>
+      <g class="ln-bob"><polygon points="100,38 114,46 100,54 86,46" class="ln-ct"/><polygon points="86,46 100,54 100,70 86,62" class="ln-cl"/><polygon points="100,54 114,46 114,62 100,70" class="ln-cr"/></g>
+      <polygon points="100,78 118,88 100,98 82,88" class="ln-tfill"/>
+      <path class="ln-brk2" d="M80 28v-6h6M114 22h6v6M120 100v6h-6M86 106h-6v-6"/>
+     </svg>
+    </div>
+    <span class="ln-num">03</span><h3>Publica y visualiza</h3>
+    <p>Prepara tu proyecto y visualiza la experiencia multimedia mediante el reconocimiento del image target.</p>
+   </li>
+  </ol>
+ </div>
+</section>
+
+<section class="ln-sec ln-alt" id="ln-car">
+ <div class="ln-wrap">
+  <div class="ln-head ln-rv"><p class="ln-eyebrow"><b>02</b>Explora las posibilidades</p><h2>Lo que puedes crear</h2></div>
+  <div class="ln-bento">
+   <article class="ln-card ln-big ln-rv" style="--d:0">
+    <span class="ln-tm">GLB · FORMAS · TEXTO 3D</span><div class="ln-cart ln-c3d"><svg viewBox="0 0 120 100" aria-hidden="true"><g class="ln-spin3"><polygon points="60,18 92,36 60,54 28,36" class="ln-ct"/><polygon points="28,36 60,54 60,90 28,72" class="ln-cl"/><polygon points="60,54 92,36 92,72 60,90" class="ln-cr"/></g></svg></div>
+    <h3>Experiencias con modelos 3D</h3><p>Sube un modelo .glb o empieza con formas básicas y texto 3D. Colócalos, escálalos y rótalos sobre tu imagen.</p>
+   </article>
+   <article class="ln-card ln-rv" style="--d:1">
+    <span class="ln-tm">PRESETS · KEYFRAMES</span><div class="ln-cart ln-canim"><svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="86" rx="22" ry="4" class="ln-shadow"/><circle cx="60" cy="40" r="16" class="ln-b1 ln-ball"/></svg></div>
+    <h3>Animaciones</h3><p>Presets como giro, flote o rebote, y keyframes en la línea de tiempo.</p>
+   </article>
+   <article class="ln-card ln-rv" style="--d:2">
+    <span class="ln-tm">PUNTOS · EVENTOS</span><div class="ln-cart ln-cint"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="30" y="24" width="60" height="52" rx="10" class="ln-sol2"/><g class="ln-hot2"><circle cx="76" cy="46" r="5"/><circle cx="76" cy="46" r="5" class="ln-pulse"/></g><path d="M44 62h22" class="ln-stk2"/></svg></div>
+    <h3>Contenido interactivo</h3><p>Puntos que al tocarlos muestran un texto o inician una animación, y un editor de eventos.</p>
+   </article>
+   <article class="ln-card ln-rv" style="--d:3">
+    <span class="ln-tm">MP3 · WAV · OGG</span><div class="ln-cart ln-csnd"><svg viewBox="0 0 120 100" aria-hidden="true"><g class="ln-bars"><rect x="26" y="38" width="9" height="24" rx="4.5"/><rect x="42" y="26" width="9" height="48" rx="4.5"/><rect x="58" y="34" width="9" height="32" rx="4.5"/><rect x="74" y="22" width="9" height="56" rx="4.5"/><rect x="90" y="40" width="9" height="20" rx="4.5"/></g></svg></div>
+    <h3>Sonido al detectar</h3><p>Un audio que suena cuando la cámara reconoce tu imagen.</p>
+   </article>
+   <article class="ln-card ln-wide ln-rv" style="--d:4">
+    <span class="ln-tm">DIDÁCTICO</span><div class="ln-cart ln-cedu"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="26" y="22" width="68" height="56" rx="6" class="ln-sol2"/><g class="ln-lines"><rect x="36" y="34" width="34" height="5" rx="2.5"/><rect x="36" y="46" width="48" height="5" rx="2.5"/><rect x="36" y="58" width="26" height="5" rx="2.5"/></g><g class="ln-capg"><polygon points="84,14 100,22 84,30 68,22" class="ln-b2"/></g></svg></div>
+    <h3>Experiencias educativas</h3><p>Afiches, portadas y tarjetas que cobran vida: material didáctico y exposiciones con realidad aumentada.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="ln-sec" id="ln-start">
+ <div class="ln-wrap">
+  <div class="ln-head ln-rv"><p class="ln-eyebrow"><b>03</b>Espacio de trabajo</p><h2>Empieza donde quieras</h2><p class="ln-sub">No necesitas cuenta. Tus proyectos se guardan solos en este navegador.</p></div>
+  <div class="ln-access">
+   <article class="ln-acc ln-main ln-rv" style="--d:0"><span class="ln-ico"><svg class="ln-i"><use href="#ln-plus"/></svg></span><h3>Crear nuevo proyecto</h3><p>Un lienzo en blanco, listo para tu primera imagen.</p><button class="ln-btn ln-primary" data-act="new"><span>Nuevo proyecto</span><svg class="ln-i"><use href="#ln-arrow"/></svg></button></article>
+   <article class="ln-acc ln-rv" style="--d:1"><span class="ln-ico"><svg class="ln-i"><use href="#ln-folder"/></svg></span><h3>Abrir proyecto existente</h3><p>Continúa un proyecto guardado en este navegador o abre un archivo .ancla3d.</p><div class="ln-btnrow"><button class="ln-btn ln-line" data-act="projects"><span>Mis proyectos</span></button><button class="ln-btn ln-line" data-act="file"><svg class="ln-i"><use href="#ln-file"/></svg><span>Desde archivo</span></button></div></article>
+   <article class="ln-acc ln-rv" style="--d:2"><span class="ln-ico"><svg class="ln-i"><use href="#ln-play"/></svg></span><h3>Explorar proyecto de demostración</h3><p>Una escena con un nudo, una esfera, un cubo y un cono animados sobre una imagen de ejemplo.</p><button class="ln-btn ln-line" data-act="demo"><span>Abrir demostración</span></button></article>
+  </div>
+ </div>
+</section>
+
+<section class="ln-sec ln-alt" id="ln-tutorial">
+ <div class="ln-wrap ln-tgrid">
+  <div class="ln-ttext ln-rv">
+   <p class="ln-eyebrow"><b>04</b>Tutorial interactivo</p>
+   <h2>Conoce el editor en un recorrido</h2>
+   <p class="ln-sub">Un paseo opcional por cada zona del editor, con la parte explicada resaltada. Puedes omitirlo o repetirlo cuando quieras desde «Ayuda» dentro del editor.</p>
+   <ul class="ln-zlist" id="ln-zlist">
+    <li><button data-z="0"><i>1</i>Visor central</button></li>
+    <li><button data-z="1"><i>2</i>Recursos e imágenes</button></li>
+    <li><button data-z="2"><i>3</i>Jerarquía de la escena</button></li>
+    <li><button data-z="3"><i>4</i>Inspector de propiedades</button></li>
+    <li><button data-z="4"><i>5</i>Herramientas</button></li>
+    <li><button data-z="5"><i>6</i>Línea de tiempo y animaciones</button></li>
+   </ul>
+   <button class="ln-btn ln-primary" data-act="tour"><span>Iniciar recorrido</span><svg class="ln-i"><use href="#ln-arrow"/></svg></button>
+  </div>
+  <div class="ln-mini ln-rv" style="--d:1" id="ln-mini" aria-hidden="true" data-z="0">
+   <div class="ln-m-top"><i></i><i></i><i></i><span></span></div>
+   <div class="ln-m-body">
+    <div class="ln-m-left"><div class="ln-z z1"><b></b><b></b><b></b></div><div class="ln-z z2"><em></em><em></em><em></em></div></div>
+    <div class="ln-m-center"><div class="ln-z z0"><svg viewBox="0 0 100 60"><polygon points="50,12 66,21 50,30 34,21" class="ln-ct"/><polygon points="34,21 50,30 50,48 34,39" class="ln-cl"/><polygon points="50,30 66,21 66,39 50,48" class="ln-cr"/></svg></div><div class="ln-z z4"><i></i><i></i><i></i></div></div>
+    <div class="ln-m-right"><div class="ln-z z3"><b></b><b></b><b></b><b></b><b></b></div></div>
+   </div>
+   <div class="ln-m-bot"><div class="ln-z z5"><span></span><span></span><span></span></div></div>
+   <div class="ln-m-label" id="ln-mlabel">Visor central</div>
+  </div>
+ </div>
+</section>
+
+<section class="ln-final ln-rv">
+ <div class="ln-rings" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+ <div class="ln-wrap">
+  <h2>Tu primera experiencia está a un clic.</h2>
+  <button class="ln-btn ln-primary ln-lg" data-act="start"><span>Comenzar a crear</span><svg class="ln-i"><use href="#ln-arrow"/></svg></button>
+ </div>
+</section>
+</div>
+<footer class="ln-foot"><div class="ln-wrap"><span>Ancla 3D · Editor de realidad aumentada</span><span>UAO</span></div></footer>
+<script type="application/json" id="ln-demo">@include data/demo-project.json</script>
+</div>
+<div id="splash" role="button" aria-label="Entrar"><i class="ring"></i><i class="ring"></i><i class="ring"></i>
+<div class="logo"><img src="{{asset:assets/brand/icon.svg}}" alt="Ancla 3D"></div>
+<div style="position:relative"><h1 aria-label="Ancla 3D"><span class="w"><span style="--i:0">A</span><span style="--i:1">n</span><span style="--i:2">c</span><span style="--i:3">l</span><span style="--i:4">a</span></span><span class="w" style="margin-left:.18em"><span style="--i:5">3</span><span style="--i:6">D</span></span></h1><div class="sub">Editor de realidad aumentada</div></div><div class="skip">Toca para entrar</div></div>
+<div id="app"><div class="tb"><div class="logo"><img src="{{asset:assets/brand/icon.svg}}" alt="Ancla 3D"></div>
+<input id="pn" class="pname" value="Mi proyecto AR" aria-label="Nombre del proyecto"><span class="msg" id="st" style="margin:0;flex:1;min-width:120px"></span>
+<button class="go" id="exp" style="width:auto;padding:12px 22px;font-size:1rem">Exportar página web</button></div>
+<div class="work"><aside class="pn" id="L"></aside>
+<div id="vp"><div class="vtools"><button class="mini sel" data-md="move" title="Mover (W)">Mover</button><button class="mini" data-md="rotate" title="Rotar (E)">Rotar</button><button class="mini" data-md="scale" title="Escalar (R)">Escalar</button></div><div class="vtools" style="right:10px;left:auto;top:10px"><button class="mini" id="rv" title="Enfocar (F)">Enfocar</button><button class="mini" id="zi">＋</button><button class="mini" id="zo">－</button></div><div class="empty" id="empty">Escena vacía · añade tu primera imagen objetivo</div></div>
+<aside class="pn" id="R"></aside></div></div>
+
+<script>/*@include scripts/xr-fix.js*/</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe.min.js"></script>
+
+<!-- Experiencia exportada: estos scripts se copian dentro de la página AR -->
+<script id="rt">/*@include scripts/export/runtime.js*/</script>
+<script type="text/plain" id="expux">/*@include scripts/export/viewer-ux.js*/</script>
+<script type="text/plain" id="appjs">/*@include scripts/export/viewer-app.js*/</script>
+
+<!-- Editor -->
+<script>/*@include scripts/editor/01-core.js*/</script>
+<script>/*@include scripts/editor/02-workspace-history.js*/</script>
+<script>/*@include scripts/editor/03-timeline.js*/</script>
+<script>/*@include scripts/editor/04-theme.js*/</script>
+<script>/*@include scripts/editor/05-topbar-hotspots.js*/</script>
+<script>/*@include scripts/editor/06-opacity-visibility.js*/</script>
+<script>/*@include scripts/editor/07-menus-search.js*/</script>
+<script>/*@include scripts/editor/08-import-projects.js*/</script>
+<script>/*@include scripts/editor/09-materials.js*/</script>
+<script>/*@include scripts/editor/10-views-snap-console.js*/</script>
+<script>/*@include scripts/editor/11-environment.js*/</script>
+<script>/*@include scripts/editor/12-share.js*/</script>
+<script>/*@include scripts/editor/13-events-button.js*/</script>
+<script>/*@include scripts/editor/14-text3d-zip.js*/</script>
+<script>/*@include scripts/editor/15-cloud-sync.js*/</script>
+<script>/*@include scripts/editor/16-image-shrink.js*/</script>
+<script>/*@include scripts/editor/17-project-validation.js*/</script>
+<!-- Interfaz: página de inicio, iconos, buscador, editor de eventos y consejos -->
+<script>/*@include scripts/ui/01-interface.js*/</script>
+<script>/*@include scripts/ui/02-landing.js*/</script>
+<script>/*@include
+  scripts/ui/04-polish-commands.js
+  scripts/ui/05-icons-3d.js
+  scripts/ui/06-sober-ui.js
+  scripts/ui/07-events-editor.js
+  scripts/ui/08-first-use-tips.js
+*/</script>
+<!-- Librerías AR para el paquete sin conexión -->
+<script>/*@include scripts/vendor-libs.js*/</script></body></html>
