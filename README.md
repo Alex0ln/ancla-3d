@@ -14,7 +14,7 @@
 ![Sin instalación](https://img.shields.io/badge/instalación-ninguna-F0444B?style=flat-square&labelColor=18181B)
 [![Licencia](https://img.shields.io/badge/licencia-pasantía_UAO-52525B?style=flat-square&labelColor=18181B)](LICENSE)
 
-**[Abrir el editor](#empezar)** · **[Cómo funciona](#cómo-funciona)** · **[Características](#características)** · **[Desarrollo](#desarrollo)**
+**[Abrir el editor](https://alex0ln.github.io/ancla-3d/)** · **[Cómo funciona](#cómo-funciona)** · **[Características](#características)** · **[Desarrollo](#desarrollo)**
 
 </div>
 
@@ -52,9 +52,9 @@ El editor se entrega como **un único archivo HTML**: no necesita servidor, cuen
 
 ## Empezar
 
-**Usarlo en línea:** abre `https://<tu-usuario>.github.io/ancla-3d/` (ver [Publicar](#publicar-en-github-pages)).
+**Usarlo en línea:** [alex0ln.github.io/ancla-3d](https://alex0ln.github.io/ancla-3d/)
 
-**Usarlo sin conexión:** construye el archivo (`node build.mjs`) y abre `dist/index.html` en Chrome, Edge, Safari o Firefox. También puedes guardar la página publicada con *Guardar como…*: es un solo archivo y funciona igual.
+**Usarlo sin conexión:** descarga [`index.html`](index.html) y ábrelo en Chrome, Edge, Safari o Firefox. Es un solo archivo con todo incluido.
 
 > [!TIP]
 > Pulsa **Abrir demostración** en la página de inicio para ver una escena completa antes de crear la tuya.
@@ -78,7 +78,7 @@ Requisitos: **Node 18 o superior**. No hay dependencias que instalar.
 node build.mjs      # o: npm run build
 ```
 
-Genera `dist/index.html`, el editor completo en un solo archivo (unos 1,4 MB). Ábrelo directamente en el navegador.
+Genera `index.html` en la raíz: el editor completo en un solo archivo (unos 1,4 MB), que es lo que publica GitHub Pages. No hace falta construirlo a mano antes de subir cambios: al hacer *push* de algo en `src/`, una GitHub Action lo vuelve a generar y lo guarda. No edites `index.html` directamente.
 
 ### Cómo se construye
 
@@ -97,7 +97,8 @@ El orden de los archivos importa: los estilos y scripts posteriores amplían a l
 
 ```
 ancla-3d/
-├── build.mjs                     # une src/ en dist/index.html
+├── index.html                    # editor construido (generado: no editar)
+├── build.mjs                     # une src/ en index.html
 ├── src/
 │   ├── index.html                # plantilla: marcado y orden de carga
 │   ├── styles/                   # 19 hojas, en orden de cascada
@@ -114,7 +115,7 @@ ancla-3d/
 │   ├── assets/                   # icono y fotos de la demostración
 │   └── vendor/                   # A-Frame 1.4.2 y MindAR 1.2.5 (MIT)
 ├── docs/                         # logo, banner, capturas y vista previa (imágenes del README)
-├── .github/workflows/pages.yml   # construye y publica en GitHub Pages
+├── .github/workflows/build.yml   # reconstruye index.html al cambiar src/
 ├── LICENSE
 └── README.md
 ```

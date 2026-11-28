@@ -2,7 +2,7 @@
 /**
  * Ancla 3D · construcción
  *
- * Une el código fuente de src/ en un único archivo HTML autónomo (dist/index.html)
+ * Une el código fuente de src/ en un único archivo HTML autónomo (index.html, en la raíz)
  * que funciona sin servidor, sin instalación y sin conexión.
  *
  *   /*@include a.css b.css*\/   → contenido de esos archivos, en ese orden
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
-const OUT = join(ROOT, 'dist', 'index.html');
+const OUT = join(ROOT, 'index.html');   // GitHub Pages lo publica tal cual
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 const used = new Set();
@@ -28,6 +28,7 @@ const text = (p) => readFileSync(file(p), 'utf8');
 const bytes = (p) => readFileSync(file(p));
 
 let html = text('index.html');
+html = html.replace(/^<!DOCTYPE html>\n<!--[\s\S]*?-->\n/, '<!DOCTYPE html>\n<!-- Ancla 3D · archivo generado con `node build.mjs` a partir de src/. No lo edites a mano. -->\n');
 
 // 1. datos JSON incrustados
 html = html.replace(/@include (data\/[^\s<]+)/g, (_, p) => text(p));
