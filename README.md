@@ -125,10 +125,6 @@ ancla-3d/
 - **[MindAR](https://github.com/hiukim/mind-ar-js)** para el seguimiento de imágenes en la página exportada.
 - HTML, CSS y JavaScript sin *frameworks* ni dependencias de compilación.
 
-### Publicar en GitHub Pages
-
-1. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
-2. Cada `push` a `main` construye el editor y lo publica en `https://<tu-usuario>.github.io/ancla-3d/`.
 
 ## Identidad
 
