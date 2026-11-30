@@ -1,0 +1,116 @@
+[
+  {
+    "id": "investigacion",
+    "name": "Investigación aplicada",
+    "color": "#D6156B",
+    "match": ["fucsia", "fuchsia", "magenta", "rosa", "pink", "investig"],
+    "scene": "molecule",
+    "sceneNote": "Átomo con órbitas: el conocimiento que se vuelve solución.",
+    "glb": { "src": "", "scale": 0.6, "y": 0.1 },
+    "tagline": "Del laboratorio al problema real.",
+    "about": [
+      "[Texto de ejemplo] Aquí va una descripción breve de cómo la UAO convierte la investigación en soluciones aplicadas: grupos, laboratorios, patentes y proyectos con aliados.",
+      "[Texto de ejemplo] Sugerencia: un caso estrella (por ejemplo, el biocompuesto para regenerar tejido óseo) explicado en tres frases."
+    ],
+    "hitos": [
+      { "y": "1990", "t": "Nace el Centro de Investigaciones." },
+      { "y": "1998", "t": "Se establece la Vicerrectoría de Investigaciones y Desarrollo Tecnológico." },
+      { "y": "2009", "t": "Primeras solicitudes de patentes de invención ante la Superintendencia de Industria y Comercio, entre ellas un biocompuesto que semeja una estructura ósea." },
+      { "y": "2012", "t": "Se crea el Laboratorio de Fabricación Digital (FABLAB)." },
+      { "y": "2013", "t": "Nace el Centro de Innovación TIC (CIT)." },
+      { "y": "2014", "t": "Gladys Miriam Aparicio Rojas recibe el Premio Nacional al Inventor Colombiano por el uso de hilo de araña en baterías." },
+      { "y": "2015", "t": "Patente internacional en Estados Unidos para un biocompuesto destinado a regenerar tejido óseo." }
+    ],
+    "video": { "src": "", "poster": "", "idea": "Recorrido por el FABLAB y el CIT; entrevista corta a una investigadora; el biocompuesto en el laboratorio (45–60 s)." }
+  },
+  {
+    "id": "programas",
+    "name": "Programas institucionales",
+    "color": "#1E88FF",
+    "match": ["azul", "blue", "programa", "institucional"],
+    "scene": "campus",
+    "sceneNote": "Maqueta de campus que gira: la institución como plataforma.",
+    "glb": { "src": "", "scale": 0.6, "y": 0.1 },
+    "tagline": "Programas que sostienen a la comunidad universitaria y a su entorno.",
+    "about": [
+      "[Texto de ejemplo] Aquí van los programas institucionales de proyección social: bienestar, liderazgo, becas, sostenibilidad y paz.",
+      "[Texto de ejemplo] Sugerencia: elegir 3 programas y dar una cifra o testimonio de cada uno."
+    ],
+    "hitos": [
+      { "y": "1973", "t": "Se crea la primera dependencia de Bienestar Universitario." },
+      { "y": "1993", "t": "Se aprueba el Estatuto de Bienestar Universitario." },
+      { "y": "1999", "t": "Se crea la Escuela de Liderazgo." },
+      { "y": "2006", "t": "Se crea el programa Pilos para apoyar económicamente a estudiantes de excelencia." },
+      { "y": "2010", "t": "Comienza el programa Educándome." },
+      { "y": "2014", "t": "Inicia el proyecto Campus Sostenible." },
+      { "y": "2015", "t": "Se inaugura la Cátedra de Paz." },
+      { "y": "2022", "t": "Se establece la Política de Género y sus rutas de atención frente a la violencia." }
+    ],
+    "video": { "src": "", "poster": "", "idea": "Montaje de 4 programas con una imagen y una frase de cada uno; cierre con el campus (45 s)." }
+  },
+  {
+    "id": "trayectorias",
+    "name": "Trayectorias transformativas",
+    "color": "#22C1D6",
+    "match": ["celeste", "cyan", "cian", "turquesa", "aqua", "trayectoria"],
+    "scene": "path",
+    "sceneNote": "Escalera con una esfera que sube: el aprendizaje situado como camino.",
+    "glb": { "src": "", "scale": 0.6, "y": 0.1 },
+    "tagline": "Aprender haciendo, en contextos reales.",
+    "about": [
+      "[Texto de ejemplo] Aquí va la idea de aprendizaje situado: estudiantes que aprenden resolviendo problemas de comunidades y organizaciones concretas.",
+      "[Texto de ejemplo] Sugerencia: contar una trayectoria completa (quién era, qué hizo, en qué se transformó)."
+    ],
+    "hitos": [
+      { "y": "1986", "t": "Comienza la proyección social en el distrito de Aguablanca con cursos de capacitación popular liderados por Ingeniería Eléctrica." },
+      { "y": "1987", "t": "El proyecto de grado Subestación Didáctica a escala representa a Colombia en un congreso panamericano en Canadá." },
+      { "y": "1988", "t": "Estudiantes de Ingeniería Mecánica fabrican un vehículo tipo bugui en los talleres de la CUAO." },
+      { "y": "1996", "t": "Se inaugura el Museo Etno-arqueológico Lili para salvaguardar y compartir el patrimonio con la comunidad." },
+      { "y": "2009", "t": "Se realizan las X Olimpiadas de Matemáticas con estudiantes de colegios de Cali." }
+    ],
+    "video": { "src": "", "poster": "", "idea": "Una trayectoria contada en primera persona, de la clase al territorio (60 s)." }
+  },
+  {
+    "id": "consultorias",
+    "name": "Consultorías y asesorías",
+    "color": "#FF7A1A",
+    "match": ["naranja", "orange", "consultor", "asesor"],
+    "scene": "gears",
+    "sceneNote": "Dos engranajes acoplados: la Universidad y el sector productivo.",
+    "glb": { "src": "", "scale": 0.6, "y": 0.1 },
+    "tagline": "Conocimiento universitario al servicio de organizaciones y empresas.",
+    "about": [
+      "[Texto de ejemplo] Aquí van los servicios de consultoría y asesoría: qué problemas resuelve la UAO para empresas, emprendedores y entidades públicas.",
+      "[Texto de ejemplo] Sugerencia: un caso con antes y después, y el nombre del aliado si lo autoriza."
+    ],
+    "hitos": [
+      { "y": "1991", "t": "Fundautónoma comienza a ofrecer capacitación para microempresarios." },
+      { "y": "1993", "t": "Se crea el Centro de Desarrollo Empresarial (CEDE)." },
+      { "y": "2009", "t": "Se inaugura el Laboratorio Financiero." },
+      { "y": "2010", "t": "Se establece el Clúster de Alianzas Productivas." },
+      { "y": "2017", "t": "Se lanza la Escuela de Turismo, orientada a la competitividad de la cadena de valor y el desarrollo local sostenible." },
+      { "y": "2019", "t": "Se firma un convenio con ProColombia." }
+    ],
+    "video": { "src": "", "poster": "", "idea": "Un empresario cuenta qué cambió tras la asesoría; imágenes de la reunión de trabajo (45 s)." }
+  },
+  {
+    "id": "practicas",
+    "name": "Prácticas y pasantías",
+    "color": "#9BDB00",
+    "match": ["verde", "green", "lima", "pasant", "practica", "práctica"],
+    "scene": "plant",
+    "sceneNote": "Una planta que crece: el estudiante que se forma en el hacer.",
+    "glb": { "src": "", "scale": 0.6, "y": 0.1 },
+    "tagline": "El primer paso al mundo profesional.",
+    "about": [
+      "[Texto de ejemplo] Aquí va cómo funcionan las prácticas y pasantías: quién participa, en qué organizaciones y qué aprenden los estudiantes.",
+      "[Pendiente] El rastreo histórico no detalla convenios de práctica ni pasantías. Conviene pedir a la UAO cifras, empresas aliadas y un testimonio."
+    ],
+    "hitos": [
+      { "y": "1988", "t": "Estudiantes de Comunicación Social participan en actividades comunitarias durante los fines de semana." },
+      { "y": "2000", "t": "El noticiero 90 Minutos comienza a transmitir desde el campus como laboratorio de innovación para estudiantes y profesores." },
+      { "y": "2014", "t": "Se inaugura UAOTEC para brindar formación técnica y tecnológica." }
+    ],
+    "video": { "src": "", "poster": "", "idea": "Un pasante en su primer día y en su último día; mensaje del jefe inmediato (45 s)." }
+  }
+]
