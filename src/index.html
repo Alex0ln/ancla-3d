@@ -29,6 +29,7 @@
   styles/17-sober-ui.css
   styles/18-events-editor.css
   styles/19-first-use-tips.css
+  styles/20-hotspot-panels.css
 */</style></head><body>
 <script>document.body.classList.add('landing-on');window.__noAutoTour=1;</script>
 <div id="landing" tabindex="-1">
@@ -279,8 +280,7 @@
 <script id="rt">/*@include scripts/export/runtime.js*/</script>
 <script type="text/plain" id="expux">/*@include scripts/export/viewer-ux.js*/</script>
 <script type="text/plain" id="appjs">/*@include scripts/export/viewer-app.js*/</script>
-<script type="text/plain" id="wdjs">/*@include scripts/export/worlds.js*/</script>
-<script type="application/json" id="wdjson">@include data/worlds.json</script>
+<script type="application/json" id="axes-tpl">@include data/axes-template.json</script>
 
 <!-- Editor -->
 <script>/*@include scripts/editor/01-core.js*/</script>
@@ -300,6 +300,7 @@
 <script>/*@include scripts/editor/15-cloud-sync.js*/</script>
 <script>/*@include scripts/editor/16-image-shrink.js*/</script>
 <script>/*@include scripts/editor/17-project-validation.js*/</script>
+<script>/*@include scripts/editor/18-hotspot-panels.js*/</script>
 <!-- Interfaz: página de inicio, iconos, buscador, editor de eventos y consejos -->
 <script>/*@include scripts/ui/01-interface.js*/</script>
 <script>/*@include scripts/ui/02-landing.js*/</script>

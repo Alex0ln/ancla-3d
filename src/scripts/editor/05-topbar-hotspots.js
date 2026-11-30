@@ -12,7 +12,7 @@ setInterval(()=>{const m=curM(),t=curT();$('sbar').textContent=`${m?'Modelo: '+m
 const opt=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`;
 const oR=renderR;renderR=()=>{oR();const m=curM();if(!m)return;const hs=m.hs||[],auto=!m.kf||m.kf.auto!==false;
  $('R').insertAdjacentHTML('beforeend',`<h3>Puntos interactivos</h3><p class="msg">Al tocarlos en AR muestran información o inician la animación. Pulsa añadir y haz clic sobre la parte del objeto.</p>`
- +hs.map(h=>`<div class="hs" data-h="${h.id}"><input class="nm" data-f="title" value="${esc(h.title)}" aria-label="Título del punto"><textarea data-f="text" rows="3" placeholder="Texto que verá la persona">${esc(h.text)}</textarea><select data-f="act" aria-label="Al tocar">${opt('info','Al tocar: mostrar información',h.act)}${opt('anim','Al tocar: reproducir animación',h.act)}${opt('both','Al tocar: ambas',h.act)}</select><button class="mini" data-hd="${h.id}">Quitar punto</button></div>`).join('')
+ +hs.map(h=>hsCard(h)).join('')
  +`<button class="mini sel" id="hsa" style="width:100%;justify-content:center">${placing?'Haz clic sobre el objeto…':'＋ Añadir punto'}</button>`
  +(m.kf&&Object.keys(m.kf.tr).length?`<button class="mini" id="kau" style="width:100%;justify-content:center;margin-top:8px">${auto?'Animación: inicia al detectar':'Animación: solo al tocar un punto'}</button>`:''))};
 $('R').addEventListener('click',e=>{const m=curM(),b=e.target.closest('button');if(!m||!b)return;
@@ -32,7 +32,7 @@ const S=[['Bienvenida a Ancla 3D','Crea experiencias de realidad aumentada: la c
 ['4. Mover, rotar y escalar','Usa W, E y R. En Escalar, el cubo blanco del centro agranda todo el objeto y cada flecha lo estira en un solo eje.',()=>document.querySelector('.vtools')],
 ['5. Inspector','Ajusta posición, rotación, escala y animaciones predefinidas con precisión numérica.',()=>$('R')],
 ['6. Línea de tiempo','Elige un instante, coloca el objeto y pulsa ◆ Keyframe. O aplica un preset como Rebote o Aparecer.',()=>$('tl')],
-['7. Puntos interactivos','Selecciona un modelo, pulsa «Añadir punto» en el Inspector y haz clic sobre la parte del objeto. En AR, al tocar ese punto aparece tu texto o se inicia la animación.',()=>$('R')],
+['7. Puntos interactivos','Selecciona un modelo, pulsa «Añadir punto» en el Inspector y haz clic sobre la parte del objeto. Cada punto puede tener icono 3D, texto, imagen, video y lista, o abrirse como un «mundo». Usa «▶ Probar» para verlo en el visor.',()=>$('R')],
 ['8. Guarda y exporta','Todo se guarda solo. Cuando termines, exporta una página web lista para publicar. Puedes repetir este tutorial desde «? Ayuda».',()=>$('exp')]];
 let si=0;const ov=document.createElement('div');ov.id='tour';ov.hidden=true;ov.innerHTML='<div class="tf"></div><div class="tc"><b></b><p></p><div class="tour-n"><span></span><div><button class="mini" id="tsk">Omitir</button><button class="mini" id="tpv">Atrás</button><button class="mini sel" id="tnx">Siguiente</button></div></div></div>';app.appendChild(ov);
 const F=ov.querySelector('.tf'),C=ov.querySelector('.tc');
