@@ -172,12 +172,14 @@ Las librerías de terceros (A-Frame, three.js, MindAR) y la tipografía DM Sans 
   <sub>Pasantía · Universidad Autónoma de Occidente · 2026</sub>
 </div>
 
-## Puntos interactivos con panel (opcional)
+## Puntos interactivos y mundos 3D (opcional)
 
-Cada punto interactivo de un modelo puede tener, además de título y texto: un **icono 3D** (punto, átomo, edificio, escalera, engranajes, planta, pin, estrella), **color y tamaño**, una **imagen** (se sube o se enlaza), un **video** (URL .mp4/.webm), una **lista** (`año | texto` por línea) y un **modelo .glb** para su «mundo». Al tocarlo en AR se abre un panel con pestañas (solo aparecen las que tienen contenido). Con *Al tocar: abrir como mundo* se oculta el resto de la escena, aparece el icono grande con un halo de su color y el panel permite pasar de un mundo al siguiente.
+Cada punto interactivo de un modelo puede tener un **icono 3D** (punto, átomo, edificio, escalera, engranajes, planta, pin, estrella), **color y tamaño**, una **imagen**, un **video** (URL .mp4/.webm), un **modelo .glb** y una **línea de tiempo** (`año | texto | icono opcional`, una por línea).
 
-- Todo es opcional: un proyecto sin estos campos se exporta igual que antes.
-- «Activo en la experiencia» desactiva un punto sin borrarlo (no se exporta).
+- **Al tocar: panel** → destello 3D en el punto, tarjeta flotante que mira a la cámara y una barra compacta; la imagen, el video y el texto largo se abren como detalle opcional.
+- **Al tocar: mundo con línea de tiempo 3D** → se oculta el resto de la escena y aparece un mundo propio: icono animado, partículas del eje, y los hitos como nodos que surgen en espiral (o en escalera con el icono «Escalera»). Un cometa recorre los hitos solo, y se puede tocar cada nodo o usar ‹ › para avanzar. Si hay varios mundos, se navega con «Mundo anterior / siguiente».
+- Todo es opcional: un proyecto sin estos campos se exporta igual que antes. «Activo en la experiencia» desactiva un punto sin borrarlo.
 - «▶ Probar» (barra del visor) permite tocar los puntos dentro del editor.
-- «＋ Plantilla: 5 ejes de proyección social» crea 5 puntos prellenados sobre las bandas de color del modelo seleccionado. Su contenido de ejemplo vive en `src/data/axes-template.json`.
-- Los videos y modelos .glb se enlazan por URL (o ruta relativa junto a la página exportada); las imágenes subidas se reducen e incrustan.
+- «＋ Plantilla: 5 ejes de proyección social» crea 5 puntos prellenados sobre las bandas de color del modelo seleccionado (contenido de ejemplo en `src/data/axes-template.json`).
+- Al exportar, un cuadro pregunta el nombre del archivo HTML.
+- Los videos y modelos .glb se enlazan por URL (o ruta junto a la página exportada); las imágenes subidas se reducen e incrustan.

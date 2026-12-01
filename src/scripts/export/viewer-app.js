@@ -14,6 +14,7 @@ const _st=document.createElement('style');_st.textContent='#info{position:fixed;
 const _in=document.createElement('div');_in.id='info';_in.hidden=true;document.body.appendChild(_in);
 const _vis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
 document.addEventListener('click',e=>{const sc=document.querySelector('a-scene');if(!sc||!sc.camera||!sc.canvas||e.target.closest('#info,#ancp,#hud,#start'))return;const TH=AFRAME.THREE,r=sc.canvas.getBoundingClientRect(),rc=new TH.Raycaster();rc.setFromCamera(new TH.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),sc.camera);
+ {const hn=ANC.hit(rc);if(hn!=null){ANC.node(hn);return}}
  let best=null;document.querySelectorAll('[data-hs]').forEach(el=>{if(!_vis(el.object3D))return;const q=rc.intersectObject(el.object3D,true)[0];if(q&&(!best||q.distance<best.d))best={d:q.distance,id:el.dataset.hs}});
  let a,q;if(best){const p=best.id.split(':');a=p[0];const m=KF[a];q=m&&(m.hs||[]).find(x=>x.id==p[1])}else{let bm=null;document.querySelectorAll('[data-m]').forEach(el=>{if(!_vis(el.object3D))return;const z=rc.intersectObject(el.object3D,true)[0];if(z&&(!bm||z.distance<bm.d))bm={d:z.distance,id:el.dataset.m}});if(bm){a=bm.id;const m=KF[a];q=m&&m.tap}}
  if(a!=null)gfire('tap',+a);if(!q||q.act==='none')return;if(best){ANC.tap(KF[a],q);return}

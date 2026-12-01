@@ -4,7 +4,7 @@ const HS_OPEN=new Set();
 function hsCard(h){const o=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`,ic=Object.entries(ANC.ICONS),up=h.img&&String(h.img).startsWith('data:');
  return `<div class="hs${h.off?' off':''}" data-h="${h.id}"><label class="hs-on"><input type="checkbox" data-g="on" ${h.off?'':'checked'}> Activo en la experiencia</label>`
  +`<input class="nm" data-f="title" value="${esc(h.title)}" aria-label="Título del punto"><textarea data-f="text" rows="3" placeholder="Texto que verá la persona">${esc(h.text)}</textarea>`
- +`<select data-f="act" aria-label="Al tocar">${o('info','Al tocar: abrir panel',h.act)}${o('world','Al tocar: abrir como mundo',h.act)}${o('anim','Al tocar: reproducir animación',h.act)}${o('both','Al tocar: panel y animación',h.act)}${o('none','Al tocar: nada',h.act)}</select>`
+ +`<select data-f="act" aria-label="Al tocar">${o('info','Al tocar: abrir panel',h.act)}${o('world','Al tocar: mundo con línea de tiempo 3D',h.act)}${o('anim','Al tocar: reproducir animación',h.act)}${o('both','Al tocar: panel y animación',h.act)}${o('none','Al tocar: nada',h.act)}</select>`
  +`<details class="hs-more" data-h="${h.id}" ${HS_OPEN.has(h.id)?'open':''}><summary>Icono, imagen, video y lista</summary>`
  +`<div class="hs-g"><label>Icono<select data-g="icon">${ic.map(([k,v])=>o(k,v[0],h.icon||'dot')).join('')}</select></label><label>Color<input type="color" data-g="color" value="${h.color||ANC.ICONS[h.icon||'dot'][1]}"></label><label>Tamaño<input type="range" min=".5" max="3" step=".1" data-g="isz" value="${h.isz||1}"></label></div>`
  +`<label>Imagen<div class="hs-r">${up?`<img class="hs-th" src="${h.img}" alt=""><button class="mini" data-rm="img">Quitar</button>`:`<input data-g="img" placeholder="URL de la imagen" value="${esc(h.img||'')}"><button class="mini" data-up="img">Subir</button>`}</div></label>`
@@ -12,7 +12,7 @@ function hsCard(h){const o=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}
  +`<label>Nota mientras no hay video<input data-g="vph" placeholder="Ej.: Video próximamente" value="${esc(h.vph||'')}"></label>`
  +`<label>Modelo 3D del mundo (.glb, URL)<input data-g="glb" placeholder="Vacío: usa el icono" value="${esc(h.glb||'')}"></label>`
  +`<label>Título de la lista<input data-g="ltt" placeholder="Hitos" value="${esc(h.ltt||'')}"></label>`
- +`<label>Lista (una línea por elemento: año | texto)<textarea data-g="list" rows="4">${esc(h.list||'')}</textarea></label></details>`
+ +`<label>Línea de tiempo (una por línea: año | texto | icono opcional)<textarea data-g="list" rows="5">${esc(h.list||'')}</textarea><small>Iconos: atom, campus, steps, gears, plant, pin, star</small></label></details>`
  +`<button class="mini" data-hd="${h.id}">Quitar punto</button></div>`}
 (()=>{
 const R=$('R'),vp=$('vp');let tm=0;
@@ -45,7 +45,8 @@ if(bar){bar.insertAdjacentHTML('beforeend','<button class="mini" id="hpv" title=
  $('hpv').onclick=()=>{on=!on;$('hpv').classList.toggle('sel',on);ANC.close();st(on?'Modo prueba: toca un punto para ver su panel. Esc para salir.':'Modo prueba desactivado.')}}
 vp.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY}},true);
 vp.addEventListener('pointerup',e=>{if(!on||!dn||vp.classList.contains('placing')||(e.target.closest&&e.target.closest('.vtools,#ancp')))return;if(Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>6)return;
- const hit=ray(e).intersectObjects([...$('world').querySelectorAll('[data-hs]')].map(x=>x.object3D),true)[0];if(!hit)return;let o=hit.object;while(o&&!(o.el&&o.el.dataset&&o.el.dataset.hs))o=o.parent;if(!o)return;
+ const rc=ray(e),hn=ANC.hit(rc);if(hn!=null){ANC.node(hn);return}
+ const hit=rc.intersectObjects([...$('world').querySelectorAll('[data-hs]')].map(x=>x.object3D),true)[0];if(!hit)return;let o=hit.object;while(o&&!(o.el&&o.el.dataset&&o.el.dataset.hs))o=o.parent;if(!o)return;
  const [mid,hid]=o.el.dataset.hs.split(':');for(const t of P.targets){const m=t.models.find(x=>x.id==mid),h=m&&(m.hs||[]).find(x=>x.id==hid);if(h){ANC.tap(m,h);return}}});
 /* el visor se ajusta solo cuando cambia el tamaño de un panel o de la línea de tiempo (evita que se estire o deforme) */
 const sc=vp.querySelector('a-scene');if(sc&&window.ResizeObserver){let f=0;const fit=()=>{cancelAnimationFrame(f);f=requestAnimationFrame(()=>{try{sc.resize&&sc.resize()}catch(_){}})};new ResizeObserver(fit).observe(vp);fit()}

@@ -20,3 +20,9 @@
 #L,#R{overflow-y:auto;overflow-x:hidden}
 #R *{max-width:100%}
 #vp a-scene,#vp canvas{max-width:100%;max-height:100%}
+/* cuadro «Nombre del archivo HTML» al exportar */
+.xn{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.xn-c{width:min(420px,calc(100vw - 32px));display:grid;gap:12px;padding:20px;border-radius:18px;background:var(--p1,#17171a);color:var(--ink,#f4f4f7);border:1px solid var(--bdr,rgba(255,255,255,.14));box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.xn-c b{font-size:1.05rem}.xn-c p{margin:0;font-size:.86rem;opacity:.8}
+.xn-r{display:flex;align-items:center;gap:6px}.xn-r input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--bdr,rgba(255,255,255,.2));background:var(--p2,rgba(255,255,255,.06));color:inherit;font:inherit}.xn-r span{opacity:.7}
+.xn-b{display:flex;justify-content:flex-end;gap:8px}
