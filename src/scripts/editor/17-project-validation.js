@@ -2,12 +2,17 @@
 (()=>{
 /* Validación de proyectos recibidos (archivo o nube): solo pasan datos con la forma esperada */
 window.sanitizeProj=o=>{
- const IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/,SND=/^data:audio\/(mpeg|wav|x-wav|ogg);base64,[A-Za-z0-9+\/=]+$/,B64=/^[A-Za-z0-9+\/=]+$/,HEX=/^#[0-9a-f]{6}$/i,WORD=/^[a-z0-9_-]{1,16}$/i,SAFE=/^[\w .,:()\-]{0,80}$/;
+ const IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/,SND=/^data:audio\/(mpeg|wav|x-wav|ogg);base64,[A-Za-z0-9+\/=]+$/,B64=/^[A-Za-z0-9+\/=]+$/,HEX=/^#[0-9a-f]{6}$/i,WORD=/^[a-z0-9_-]{1,16}$/i,SAFE=/^[\w .,:()\-]{0,80}$/,URL_OK=/^(https:\/\/[^\s"'<>]{1,500}|[\w\-.\/]{1,200})$/;
  const num=(v,d=0)=>Number.isFinite(+v)?+v:d,str=(v,n=200)=>String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').slice(0,n),pick=(v,l,d)=>l.includes(v)?v:d;
  const NUM=['id','x','y','z','rx','ry','rz','s','sx','sy','sz','sp','rg','mt','o'];
  const model=m=>{const r={};for(const k of NUM)if(m[k]!=null)r[k]=num(m[k]);for(const k of['color','col','tc','tb'])if(HEX.test(m[k]))r[k]=m[k];
   r.name=str(m.name,80);r.kind=WORD.test(m.kind)?m.kind:'box';r.anim=WORD.test(m.anim)?m.anim:'none';if(m.txt!=null)r.txt=str(m.txt,500);r.hid=!!m.hid;r.lock=!!m.lock;r.glb=m.glb?1:null;
-  if(Array.isArray(m.hs))r.hs=m.hs.slice(0,200).map(h=>({id:num(h.id),x:num(h.x),y:num(h.y),z:num(h.z),title:str(h.title,120),text:str(h.text,2000),act:pick(h.act,['info','anim','both'],'info')}));
+  if(Array.isArray(m.hs))r.hs=m.hs.slice(0,200).map(h=>{const q={id:num(h.id),x:num(h.x),y:num(h.y),z:num(h.z),title:str(h.title,120),text:str(h.text,2000),act:pick(h.act,['info','world','anim','both','none'],'info')};
+   /* campos del panel y del mundo 3D: icono, color, tamaño, lista de hitos, imagen, video y modelo */
+   if(WORD.test(h.icon))q.icon=h.icon;if(HEX.test(h.color))q.color=h.color;if(h.isz!=null)q.isz=Math.min(3,Math.max(.5,num(h.isz,1)));if(h.off)q.off=true;
+   for(const[k,n]of[['list',6000],['ltt',60],['vph',300]])if(h[k]!=null)q[k]=String(h[k]).replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').slice(0,n);
+   if(typeof h.img==='string'&&(IMG.test(h.img)||URL_OK.test(h.img)))q.img=h.img;for(const k of['video','glb'])if(typeof h[k]==='string'&&URL_OK.test(h[k]))q[k]=h[k];
+   return q});
   if(m.tap&&typeof m.tap==='object')r.tap={act:pick(m.tap.act,['none','info','anim','both'],'none'),title:str(m.tap.title,120),text:str(m.tap.text,2000)};
   if(m.kf&&typeof m.kf==='object'){const tr={};for(const p in(m.kf.tr||{})){if(WORD.test(p)&&Array.isArray(m.kf.tr[p]))tr[p]=m.kf.tr[p].slice(0,500).map(q=>[num(q[0]),num(q[1])])}r.kf={d:num(m.kf.d,3),loop:!!m.kf.loop,e:pick(m.kf.e,['ease','lin','step'],'ease'),sp:num(m.kf.sp,1),auto:m.kf.auto!==false,tr}}
   for(const k in m){if(r[k]!==undefined||['hs','tap','kf','glb'].includes(k))continue;const v=m[k];if(typeof v==='boolean'||(typeof v==='number'&&Number.isFinite(v)))r[k]=v;else if(typeof v==='string'&&SAFE.test(v)&&WORD.test(k)&&!/^on/i.test(k))r[k]=v}
