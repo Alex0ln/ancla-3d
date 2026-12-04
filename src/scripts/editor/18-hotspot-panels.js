@@ -10,6 +10,8 @@ function hsCard(h){const o=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}
  +`<label>Imagen<div class="hs-r">${up?`<img class="hs-th" src="${h.img}" alt=""><button class="mini" data-rm="img">Quitar</button>`:`<input data-g="img" placeholder="URL de la imagen" value="${esc(h.img||'')}"><button class="mini" data-up="img">Subir</button>`}</div></label>`
  +`<label>Video (URL .mp4 o .webm)<input data-g="video" placeholder="https://… o media/video.mp4" value="${esc(h.video||'')}"></label>`
  +`<label>Nota mientras no hay video<input data-g="vph" placeholder="Ej.: Video próximamente" value="${esc(h.vph||'')}"></label>`
+ +`<label>Narración grabada (opcional)<div class="hs-r">${h.aud?`<audio src="${esc(h.aud)}" controls preload="none" style="height:32px;flex:1;min-width:0"></audio><button class="mini" data-rm="aud">Quitar</button>`:`<button class="mini" data-up="aud">Subir audio</button>`}</div><small>Sin archivo, la experiencia lee el título, el texto y cada hito con la voz en español del celular.</small></label>`
+ +`<label>Marcas de la narración (segundos: intro, hito 1, hito 2…)<input data-g="cues" placeholder="0, 9.5, 16, 23.2" value="${esc(h.cues||'')}"></label>`
  +`<label>Modelo 3D del mundo (.glb, URL)<input data-g="glb" placeholder="Vacío: usa el icono" value="${esc(h.glb||'')}"></label>`
  +`<label>Título de la lista<input data-g="ltt" placeholder="Hitos" value="${esc(h.ltt||'')}"></label>`
  +`<label>Línea de tiempo (una por línea: año | texto | icono opcional)<textarea data-g="list" rows="5">${esc(h.list||'')}</textarea><small>Iconos: atom, campus, steps, gears, plant, pin, star</small></label></details>`
@@ -24,8 +26,9 @@ R.addEventListener('input',e=>{const g=e.target.dataset.g,h=g&&hOf(e.target);if(
  else{h[g]=g==='isz'?+e.target.value:e.target.value;if(g==='icon'){delete h.color;refresh();renderR()}else if(g==='color'||g==='isz')refresh()}});
 const shrink=(f,max=900)=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)});
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=curM();if(!m)return;
- if(b.dataset.up){const h=hOf(b),f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0]||!h)return;try{h.img=await shrink(f.files[0]);renderR()}catch(_){st('No se pudo leer la imagen.')}};f.click()}
- else if(b.dataset.rm){const h=hOf(b);if(h){delete h.img;renderR()}}
+ if(b.dataset.up==='aud'){const h=hOf(b),f=document.createElement('input');f.type='file';f.accept='audio/mpeg,audio/wav,audio/ogg,.mp3,.wav,.ogg';f.onchange=()=>{const x=f.files[0];if(!x||!h)return;if(x.size>6e6){st('La narración pesa más de 6 MB: exporta un MP3 más liviano.');return}const r=new FileReader();r.onload=()=>{h.aud=String(r.result).replace(/^data:audio\/mp3/,'data:audio/mpeg');renderR()};r.readAsDataURL(x)};f.click()}
+ else if(b.dataset.up){const h=hOf(b),f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0]||!h)return;try{h.img=await shrink(f.files[0]);renderR()}catch(_){st('No se pudo leer la imagen.')}};f.click()}
+ else if(b.dataset.rm){const h=hOf(b);if(h){delete h[b.dataset.rm==='aud'?'aud':'img'];renderR()}}
  else if(b.id==='hax')addAxes(m)});
 function addAxes(m){const T=JSON.parse($('axes-tpl').textContent),n=$('in'+m.id);if(!n||!n.object3D){st('Selecciona un modelo ya cargado.');return}
  const TH=AFRAME.THREE,rgb=h=>String(h).replace('#','').match(/../g).map(x=>parseInt(x,16));n.object3D.updateWorldMatrix(true,true);

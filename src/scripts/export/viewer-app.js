@@ -1,7 +1,7 @@
 /* Arranque de la experiencia exportada: cámara, seguimiento de imagen con MindAR y escena A-Frame. Se copia en la página exportada. */
 const $=id=>document.getElementById(id);
 const showErr=m=>{const e=$('err');e.textContent=m;e.hidden=false;$('load').hidden=true;e.onclick=()=>{e.hidden=true}};window.addEventListener('error',e=>showErr('Error: '+e.message));window.addEventListener('unhandledrejection',e=>showErr('Error: '+((e.reason&&e.reason.message)||e.reason)));
-$('mute').onclick=()=>{window.__m=!window.__m;(window.AUD||[]).forEach(a=>a&&(a.muted=window.__m));$('mute').textContent=window.__m?'Sonido: no':'Sonido: sí'};
+$('mute').onclick=()=>{window.__m=!window.__m;(window.AUD||[]).forEach(a=>a&&(a.muted=window.__m));$('mute').textContent=window.__m?'Sonido: no':'Sonido: sí';if(window.__m&&window.ANC)ANC.hush()};
 const mb=b64buf(__MIND),rf=window.fetch.bind(window);window.fetch=(u,o)=>(typeof u==='string'&&u.startsWith('mind://'))?Promise.resolve(new Response(mb)):rf(u,o);
 $('go').onclick=()=>{if(!window.__demo&&(!window.isSecureContext||!navigator.mediaDevices)){$('msg').textContent='La cámara necesita una página segura (https://). Sube el archivo a un hosting con HTTPS.';return}window.AUD=__P.targets.map(t=>{if(!t.snd)return null;const a=new Audio(t.snd);a.loop=true;a.play().then(()=>a.pause()).catch(()=>{});return a});$('start').hidden=true;setTimeout(()=>gfire('start'),600);$('hud').hidden=false;$('load').hidden=false;$('reticle').hidden=false;if(window.AUD.some(Boolean))$('mute').hidden=false;
  const tg=__P.targets.map((t,i)=>`<a-entity ${window.__demo?'':'mindar-image-target="targetIndex:'+i+'"'} id="tg${i}"><a-light type="ambient" intensity="${1.1*(t.amb==null?1:t.amb)}"></a-light><a-light type="directional" intensity="${1.2*(t.dir==null?1:t.dir)}" position="1 2 3"></a-light><a-entity id="uw${i}">${t.models.map(entityHTML).join('')}</a-entity></a-entity>`).join('');
@@ -18,7 +18,7 @@ document.addEventListener('click',e=>{const sc=document.querySelector('a-scene')
  let best=null;document.querySelectorAll('[data-hs]').forEach(el=>{if(!_vis(el.object3D))return;const q=rc.intersectObject(el.object3D,true)[0];if(q&&(!best||q.distance<best.d))best={d:q.distance,id:el.dataset.hs}});
  let a,q;if(best){const p=best.id.split(':');a=p[0];const m=KF[a];q=m&&(m.hs||[]).find(x=>x.id==p[1])}else{let bm=null;document.querySelectorAll('[data-m]').forEach(el=>{if(!_vis(el.object3D))return;const z=rc.intersectObject(el.object3D,true)[0];if(z&&(!bm||z.distance<bm.d))bm={d:z.distance,id:el.dataset.m}});if(bm){a=bm.id;const m=KF[a];q=m&&m.tap}}
  if(a!=null)gfire('tap',+a);if(!q||q.act==='none')return;if(best){ANC.tap(KF[a],q);return}
- if(q.act!=='anim'){_in.innerHTML='<b></b><p></p><button id="ic">Cerrar</button>';_in.querySelector('b').textContent=q.title;_in.querySelector('p').textContent=q.text;_in.hidden=false;$('ic').onclick=()=>_in.hidden=true}
+ if(q.act!=='anim'){_in.innerHTML='<b></b><p></p><button id="ic">Cerrar</button>';_in.querySelector('b').textContent=q.title;_in.querySelector('p').textContent=q.text;_in.hidden=false;ANC.say(q.title+'. '+q.text);$('ic').onclick=()=>{_in.hidden=true;ANC.hush()}}
  if(q.act==='anim'||q.act==='both'){const c=document.getElementById('w'+a).components.kfp;c&&c.start()}});
 const GR=(__P.targets[0]||{}).gr||{n:[],l:[]};
 function grun(id){GR.l.filter(l=>l[0]===id).forEach(l=>gexec(GR.n.find(n=>n.id===l[1])))}
@@ -26,7 +26,7 @@ function gexec(n){if(!n)return;const el=n.m!=null&&document.getElementById('w'+n
  if(n.t==='show'&&el)el.setAttribute('visible',true);else if(n.t==='hide'&&el)el.setAttribute('visible',false);
  else if(n.t==='anim'&&el){const c=el.components.kfp;c&&c.start()}
  else if(n.t==='color'&&m){m.col=n.c||'#ffffff';matApply(m)}
- else if(n.t==='text'){_in.innerHTML='<b></b><p></p><button id="ic">Cerrar</button>';_in.querySelector('p').textContent=n.s||'';_in.hidden=false;$('ic').onclick=()=>_in.hidden=true;const k=window.__gk=(window.__gk||0)+1;setTimeout(()=>{if(window.__gk===k)_in.hidden=true},(n.d==null?3:n.d)*1000)}
+ else if(n.t==='text'){_in.innerHTML='<b></b><p></p><button id="ic">Cerrar</button>';_in.querySelector('p').textContent=n.s||'';_in.hidden=false;if(!ANC.open)ANC.say(n.s||'');$('ic').onclick=()=>{_in.hidden=true;ANC.hush()};const k=window.__gk=(window.__gk||0)+1;setTimeout(()=>{if(window.__gk===k)_in.hidden=true},(n.d==null?3:n.d)*1000)}
  else if(n.t==='wait'){setTimeout(()=>grun(n.id),(n.d==null?1:n.d)*1000);return}
  grun(n.id)}
 function gfire(t,k){GR.n.filter(n=>n.t===t&&(n.k==null||n.k===k)).forEach(n=>grun(n.id))}

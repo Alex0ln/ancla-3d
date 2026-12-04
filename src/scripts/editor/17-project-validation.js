@@ -12,6 +12,7 @@ window.sanitizeProj=o=>{
    if(WORD.test(h.icon))q.icon=h.icon;if(HEX.test(h.color))q.color=h.color;if(h.isz!=null)q.isz=Math.min(3,Math.max(.5,num(h.isz,1)));if(h.off)q.off=true;
    for(const[k,n]of[['list',6000],['ltt',60],['vph',300]])if(h[k]!=null)q[k]=String(h[k]).replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').slice(0,n);
    if(typeof h.img==='string'&&(IMG.test(h.img)||URL_OK.test(h.img)))q.img=h.img;for(const k of['video','glb'])if(typeof h[k]==='string'&&URL_OK.test(h[k]))q[k]=h[k];
+   if(typeof h.aud==='string'&&(SND.test(h.aud)||URL_OK.test(h.aud)))q.aud=h.aud;if(typeof h.cues==='string'&&/^[\d.,;\s]{0,600}$/.test(h.cues))q.cues=h.cues;
    return q});
   if(m.tap&&typeof m.tap==='object')r.tap={act:pick(m.tap.act,['none','info','anim','both'],'none'),title:str(m.tap.title,120),text:str(m.tap.text,2000)};
   if(m.kf&&typeof m.kf==='object'){const tr={};for(const p in(m.kf.tr||{})){if(WORD.test(p)&&Array.isArray(m.kf.tr[p]))tr[p]=m.kf.tr[p].slice(0,500).map(q=>[num(q[0]),num(q[1])])}r.kf={d:num(m.kf.d,3),loop:!!m.kf.loop,e:pick(m.kf.e,['ease','lin','step'],'ease'),sp:num(m.kf.sp,1),auto:m.kf.auto!==false,tr}}
