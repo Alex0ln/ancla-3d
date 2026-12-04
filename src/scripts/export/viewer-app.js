@@ -14,6 +14,7 @@ const _st=document.createElement('style');_st.textContent='#info{position:fixed;
 const _in=document.createElement('div');_in.id='info';_in.hidden=true;document.body.appendChild(_in);
 const _vis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
 document.addEventListener('click',e=>{const sc=document.querySelector('a-scene');if(!sc||!sc.camera||!sc.canvas||e.target.closest('#info,#ancp,#hud,#start'))return;const TH=AFRAME.THREE,r=sc.canvas.getBoundingClientRect(),rc=new TH.Raycaster();rc.setFromCamera(new TH.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),sc.camera);
+ if(STORY.hit(rc))return;
  {const hn=ANC.hit(rc);if(hn!=null){ANC.node(hn);return}}
  let best=null;document.querySelectorAll('[data-hs]').forEach(el=>{if(!_vis(el.object3D))return;const q=rc.intersectObject(el.object3D,true)[0];if(q&&(!best||q.distance<best.d))best={d:q.distance,id:el.dataset.hs}});
  let a,q;if(best){const p=best.id.split(':');a=p[0];const m=KF[a];q=m&&(m.hs||[]).find(x=>x.id==p[1])}else{let bm=null;document.querySelectorAll('[data-m]').forEach(el=>{if(!_vis(el.object3D))return;const z=rc.intersectObject(el.object3D,true)[0];if(z&&(!bm||z.distance<bm.d))bm={d:z.distance,id:el.dataset.m}});if(bm){a=bm.id;const m=KF[a];q=m&&m.tap}}
@@ -49,12 +50,12 @@ $('pz').onclick=()=>{if(!window.__paused){window.__paused=true;window.__ps=perfo
 $('ct').onclick=()=>{const u=uwOf();if(u){u.object3D.quaternion.identity();u.object3D.scale.setScalar(1)}const e=tgOf();if(!e)return;if(window.__demo){e.object3D.position.set(0,0,0);e.object3D.scale.setScalar(1)}else placeFree(e.object3D)};
 const lastP=new Map(),stg=$('stage');
 stg.addEventListener('pointerdown',e=>{if(act()!=null)lastP.set(e.pointerId,[e.clientX,e.clientY])});
-stg.addEventListener('pointermove',e=>{if(act()==null||!lastP.has(e.pointerId))return;const t=tgOf()||$('tg'+act());if(!t)return;const o=t.object3D,p=lastP.get(e.pointerId),s=SC();
+stg.addEventListener('pointermove',e=>{if(window.__orbit||act()==null||!lastP.has(e.pointerId))return;const t=tgOf()||$('tg'+act());if(!t)return;const o=t.object3D,p=lastP.get(e.pointerId),s=SC();
  if(lastP.size===1&&(window.__fx==null||window.__mode==='rot')){rotW((e.clientX-p[0])*.01,(e.clientY-p[1])*.01,0)}
  else if(lastP.size===1){const T=T3(),cp=new T.Vector3(),wp=new T.Vector3();s.camera.getWorldPosition(cp);o.getWorldPosition(wp);const d=cp.distanceTo(wp)||1.3,k=2*d*Math.tan(s.camera.fov*Math.PI/360)/innerHeight;o.position.x+=(e.clientX-p[0])*k;o.position.y-=(e.clientY-p[1])*k}
  else if(lastP.size===2){const oth=[...lastP.keys()].find(id=>id!==e.pointerId),q=lastP.get(oth),a0=Math.hypot(p[0]-q[0],p[1]-q[1]),a1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(a0>0)zoomF(a1/a0);rotW(0,0,-(Math.atan2(e.clientY-q[1],e.clientX-q[0])-Math.atan2(p[1]-q[1],p[0]-q[0])))}
  lastP.set(e.pointerId,[e.clientX,e.clientY])});
 ['pointerup','pointercancel','pointerleave'].forEach(n=>stg.addEventListener(n,e=>lastP.delete(e.pointerId)));
-stg.addEventListener('wheel',e=>{if(act()==null)return;e.preventDefault();zoomF(e.deltaY<0?1.1:.9)},{passive:false});
+stg.addEventListener('wheel',e=>{if(window.__orbit||act()==null)return;e.preventDefault();zoomF(e.deltaY<0?1.1:.9)},{passive:false});
 $('demo').onclick=()=>{window.__demo=1;$('go').onclick()};
 $('stop').onclick=()=>location.reload();

@@ -7,6 +7,9 @@ window.sanitizeProj=o=>{
  const NUM=['id','x','y','z','rx','ry','rz','s','sx','sy','sz','sp','rg','mt','o'];
  const model=m=>{const r={};for(const k of NUM)if(m[k]!=null)r[k]=num(m[k]);for(const k of['color','col','tc','tb'])if(HEX.test(m[k]))r[k]=m[k];
   r.name=str(m.name,80);r.kind=WORD.test(m.kind)?m.kind:'box';r.anim=WORD.test(m.anim)?m.anim:'none';if(m.txt!=null)r.txt=str(m.txt,500);r.hid=!!m.hid;r.lock=!!m.lock;r.glb=m.glb?1:null;
+  if(m.st&&Array.isArray(m.st.steps))r.st={steps:m.st.steps.slice(0,12).map(x=>{const lim=(v,a,b,d)=>Math.min(b,Math.max(a,num(v,d)));const q={n:str(x.n,12),p:/^[\w-]{1,24}$/.test(x.p)?x.p:'',f:(Array.isArray(x.f)?x.f:[0,.05,0]).slice(0,3).map(v=>lim(v,-2,2,0)),z:lim(x.z,.5,6,2),a:lim(x.a,-360,360,0),e:lim(x.e,5,85,32),d:lim(x.d,.2,4,.8),span:lim(x.span,0,2,.4),say:str(x.say,1500)};
+   if(typeof x.aud==='string'&&(SND.test(x.aud)||URL_OK.test(x.aud)))q.aud=x.aud;if(typeof x.vid==='string'&&(/^data:video\/(mp4|webm);base64,[A-Za-z0-9+/=]+$/.test(x.vid)||URL_OK.test(x.vid)))q.vid=x.vid;return q})};
+  if(r.st)for(const k of['intro','outro'])if(m.st[k]&&typeof m.st[k]==='object'){const v=m.st[k];r.st[k]={say:str(v.say,1500)};if(typeof v.aud==='string'&&(SND.test(v.aud)||URL_OK.test(v.aud)))r.st[k].aud=v.aud}
   if(Array.isArray(m.hs))r.hs=m.hs.slice(0,200).map(h=>{const q={id:num(h.id),x:num(h.x),y:num(h.y),z:num(h.z),title:str(h.title,120),text:str(h.text,2000),act:pick(h.act,['info','world','anim','both','none'],'info')};
    /* campos del panel y del mundo 3D: icono, color, tamaño, lista de hitos, imagen, video y modelo */
    if(WORD.test(h.icon))q.icon=h.icon;if(HEX.test(h.color))q.color=h.color;if(h.isz!=null)q.isz=Math.min(3,Math.max(.5,num(h.isz,1)));if(h.off)q.off=true;
